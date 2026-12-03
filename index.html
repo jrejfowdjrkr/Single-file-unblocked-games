@@ -20,27 +20,41 @@
         /* Custom scrollbar for sleek dark theme */
         ::-webkit-scrollbar {
             width: 8px;
+    <title>Bliztennisnotbritish</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #0b0d10;
+            color: #eef1f5;
+            overflow-x: hidden;
+        }
+        ::-webkit-scrollbar {
+            width: 8px;
             height: 8px;
         }
         ::-webkit-scrollbar-track {
-            background: #0f172a;
+            background: #11141a;
         }
         ::-webkit-scrollbar-thumb {
-            background: #334155;
+            background: #272c36;
             border-radius: 4px;
         }
         ::-webkit-scrollbar-thumb:hover {
-            background: #475569;
+            background: #38404e;
         }
         .game-card {
-            transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.2s ease, border-color 0.2s ease;
+            transition: transform 0.14s ease, border-color 0.14s ease;
         }
         .game-card:hover {
-            transform: translateY(-4px);
-            box-shadow: 0 12px 24px -8px rgba(16, 185, 129, 0.25);
-            border-color: rgba(16, 185, 129, 0.5);
+            transform: translateY(-2px);
+            border-color: #4b5563;
         }
-        /* Hide scrollbars on horizontal filter pills */
         .no-scrollbar::-webkit-scrollbar {
             display: none;
         }
@@ -50,85 +64,83 @@
         }
     </style>
 </head>
-<body class="min-h-screen flex flex-col selection:bg-emerald-500 selection:text-white">
+<body class="min-h-screen flex flex-col">
 
     <!-- Top Navigation Bar -->
-    <header class="sticky top-0 z-40 bg-slate-950/85 backdrop-blur-md border-b border-slate-800/80">
+    <header class="sticky top-0 z-40 bg-[#0b0d10]/95 backdrop-blur-sm border-b border-[#1f242d]">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="flex flex-col md:flex-row md:items-center justify-between py-3.5 gap-3">
+            <div class="flex flex-col md:flex-row md:items-center justify-between py-3 gap-3">
                 
                 <!-- Brand Logo & Title -->
                 <div class="flex items-center justify-between">
-                    <a href="#" onclick="resetFilters(event)" class="flex items-center gap-3 group">
-                        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-emerald-400 to-cyan-500 flex items-center justify-center shadow-lg shadow-emerald-500/20 group-hover:scale-105 transition-transform">
-                            <!-- Tennis Ball / Lightning SVG Icon -->
-                            <svg class="w-6 h-6 text-slate-950" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                    <a href="#" onclick="resetFilters(event)" class="flex items-center gap-2.5 group">
+                        <div class="w-9 h-9 rounded-lg bg-[#161a22] border border-[#2a313d] flex items-center justify-center text-amber-400">
+                            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
                                 <circle cx="12" cy="12" r="10"/>
                                 <path d="M18.09 5.91A9.96 9.96 0 0 0 12 12a9.96 9.96 0 0 0-6.09 6.09"/>
                                 <path d="M5.91 5.91A9.96 9.96 0 0 1 12 12a9.96 9.96 0 0 1 6.09 6.09"/>
                             </svg>
                         </div>
-                        <div>
-                            <h1 class="text-xl sm:text-2xl font-extrabold tracking-tight bg-gradient-to-r from-white via-slate-200 to-emerald-400 bg-clip-text text-transparent">
+                        <div class="flex items-baseline gap-2.5">
+                            <h1 class="text-lg sm:text-xl font-bold tracking-tight text-white">
                                 Bliztennisnotbritish
                             </h1>
-                            <p class="text-[11px] font-medium text-slate-400 tracking-wider uppercase">
-                                Instant Browser Arcade • <span id="gameCountBadge">0</span> Games
-                            </p>
+                            <span class="text-xs text-zinc-500 font-medium">
+                                <span id="gameCountBadge">0</span> games
+                            </span>
                         </div>
                     </a>
 
                     <!-- Mobile Random Game Button -->
-                    <button onclick="playRandomGame()" class="md:hidden p-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-emerald-400 border border-slate-700 transition-colors" title="Play Random Game">
-                        <i data-lucide="shuffle" class="w-5 h-5"></i>
+                    <button onclick="playRandomGame()" class="md:hidden p-2 rounded-lg bg-[#161a22] hover:bg-[#1e232e] text-zinc-200 border border-[#262c38] transition-colors" title="Random game">
+                        <i data-lucide="shuffle" class="w-4 h-4"></i>
                     </button>
                 </div>
 
                 <!-- Search & Action Controls -->
-                <div class="flex items-center gap-2.5 w-full md:w-auto">
-                    <div class="relative flex-1 md:w-80">
-                        <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+                <div class="flex items-center gap-2 w-full md:w-auto">
+                    <div class="relative flex-1 md:w-72">
+                        <i data-lucide="search" class="w-4 h-4 text-zinc-500 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none"></i>
                         <input 
                             type="text" 
                             id="searchInput" 
-                            placeholder="Search games (e.g. Retro Bowl, Slope)..." 
-                            class="w-full pl-10 pr-9 py-2.5 bg-slate-900/90 border border-slate-700/80 rounded-xl text-sm text-white placeholder-slate-400 focus:outline-none focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500 transition-all"
+                            placeholder="Search games..." 
+                            class="w-full pl-9 pr-8 py-2 bg-[#13171e] border border-[#242a35] rounded-lg text-sm text-zinc-100 placeholder-zinc-500 focus:outline-none focus:border-amber-400/70 transition-colors"
                         >
-                        <button id="clearSearchBtn" onclick="clearSearch()" class="hidden absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-white">
+                        <button id="clearSearchBtn" onclick="clearSearch()" class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 text-zinc-500 hover:text-zinc-200">
                             <i data-lucide="x" class="w-4 h-4"></i>
                         </button>
                     </div>
 
-                    <button onclick="playRandomGame()" class="hidden md:flex items-center gap-2 px-4 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-semibold text-sm shadow-lg shadow-emerald-500/20 transition-all active:scale-95 whitespace-nowrap">
-                        <i data-lucide="shuffle" class="w-4 h-4"></i>
+                    <button onclick="playRandomGame()" class="hidden md:flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-[#161a22] hover:bg-[#1e232e] text-zinc-100 border border-[#2a313d] font-medium text-sm transition-colors whitespace-nowrap">
+                        <i data-lucide="shuffle" class="w-4 h-4 text-amber-400"></i>
                         <span>Random</span>
                     </button>
                 </div>
 
             </div>
 
-            <!-- Filter Tabs & Alphabet Quick-Jump -->
-            <div class="flex items-center justify-between gap-4 pb-3 overflow-x-auto no-scrollbar border-t border-slate-800/50 pt-2.5">
-                <div class="flex items-center gap-2" id="categoryFilters">
-                    <button data-filter="all" class="filter-btn active px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-emerald-500 text-slate-950 transition-colors whitespace-nowrap">
-                        All Games
+            <!-- Filter Tabs & Sort -->
+            <div class="flex items-center justify-between gap-4 pb-2.5 overflow-x-auto no-scrollbar border-t border-[#181c23] pt-2">
+                <div class="flex items-center gap-1.5" id="categoryFilters">
+                    <button data-filter="all" class="filter-btn active px-3 py-1 rounded-md text-xs font-medium bg-amber-400 text-zinc-950 transition-colors whitespace-nowrap">
+                        All
                     </button>
-                    <button data-filter="favorites" class="filter-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-slate-800/80 text-slate-300 hover:bg-slate-700 transition-colors flex items-center gap-1.5 whitespace-nowrap">
+                    <button data-filter="favorites" class="filter-btn px-3 py-1 rounded-md text-xs font-medium bg-[#141820] text-zinc-400 hover:text-zinc-200 border border-[#222732] transition-colors flex items-center gap-1.5 whitespace-nowrap">
                         <i data-lucide="heart" class="w-3.5 h-3.5 text-rose-400"></i>
-                        <span>Favorites (<span id="favCount">0</span>)</span>
+                        <span>Saved (<span id="favCount">0</span>)</span>
                     </button>
-                    <button data-filter="recent" class="filter-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-slate-800/80 text-slate-300 hover:bg-slate-700 transition-colors flex items-center gap-1.5 whitespace-nowrap">
-                        <i data-lucide="history" class="w-3.5 h-3.5 text-cyan-400"></i>
-                        <span>Recently Played</span>
+                    <button data-filter="recent" class="filter-btn px-3 py-1 rounded-md text-xs font-medium bg-[#141820] text-zinc-400 hover:text-zinc-200 border border-[#222732] transition-colors flex items-center gap-1.5 whitespace-nowrap">
+                        <i data-lucide="history" class="w-3.5 h-3.5 text-zinc-400"></i>
+                        <span>Recent</span>
                     </button>
                 </div>
 
-                <div class="flex items-center gap-2 text-xs text-slate-400 shrink-0">
-                    <label for="sortSelect" class="hidden sm:inline">Sort:</label>
-                    <select id="sortSelect" onchange="renderGames()" class="bg-slate-900 border border-slate-700/80 text-slate-200 rounded-lg px-2.5 py-1.5 text-xs focus:outline-none focus:border-emerald-500">
-                        <option value="default">Featured Order</option>
-                        <option value="az">Name (A - Z)</option>
-                        <option value="za">Name (Z - A)</option>
+                <div class="flex items-center gap-2 text-xs text-zinc-500 shrink-0">
+                    <select id="sortSelect" onchange="renderGames()" class="bg-[#13171e] border border-[#242a35] text-zinc-300 rounded-md px-2.5 py-1 text-xs focus:outline-none focus:border-amber-400/70">
+                        <option value="default">Default order</option>
+                        <option value="az">A → Z</option>
+                        <option value="za">Z → A</option>
                     </select>
                 </div>
             </div>
@@ -136,519 +148,316 @@
     </header>
 
     <!-- Main Content Area -->
-    <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6">
+    <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-5">
         
+        <!-- Alphabet Quick-Jump Bar -->
+        <div id="alphaBar" class="flex items-center gap-1 overflow-x-auto no-scrollbar pb-3 mb-4 border-b border-[#181c23]">
+            <!-- Alphabet buttons injected via JS -->
+        </div>
+
         <!-- Status Banner / Active Filter Indicator -->
-        <div id="statusHeader" class="flex items-center justify-between mb-5">
-            <h2 id="gridHeading" class="text-lg font-bold text-white flex items-center gap-2">
+        <div id="statusHeader" class="flex items-center justify-between mb-4">
+            <h2 id="gridHeading" class="text-sm font-semibold uppercase tracking-wider text-zinc-400 flex items-center gap-2">
                 <span>All Games</span>
-                <span id="visibleCount" class="text-xs font-medium px-2.5 py-0.5 rounded-full bg-slate-800 text-slate-300">0</span>
+                <span id="visibleCount" class="text-xs font-medium px-2 py-0.5 rounded bg-[#151921] text-zinc-400 border border-[#222732]">0</span>
             </h2>
         </div>
 
         <!-- Games Grid -->
-        <div id="gamesGrid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6 gap-4 sm:gap-5">
+        <div id="gamesGrid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6 gap-3.5 sm:gap-4">
             <!-- Game cards injected via JavaScript -->
         </div>
 
-        <!-- Empty State (Shown when search/filter has 0 results) -->
+        <!-- Empty State -->
         <div id="emptyState" class="hidden flex-col items-center justify-center py-20 text-center">
-            <div class="w-16 h-16 rounded-2xl bg-slate-800/80 flex items-center justify-center mb-4 text-slate-400">
-                <i data-lucide="gamepad-2" class="w-8 h-8"></i>
+            <div class="w-12 h-12 rounded-xl bg-[#141820] border border-[#242a35] flex items-center justify-center mb-3 text-zinc-500">
+                <i data-lucide="gamepad-2" class="w-6 h-6"></i>
             </div>
-            <h3 class="text-lg font-bold text-white mb-1">No games found</h3>
-            <p id="emptyStateSubtext" class="text-sm text-slate-400 max-w-md mb-5">
-                We couldn't find any games matching your current search or filter.
+            <h3 class="text-base font-semibold text-zinc-200 mb-1">Nothing here</h3>
+            <p id="emptyStateSubtext" class="text-xs text-zinc-500 max-w-sm mb-4">
+                No games match what you're looking for.
             </p>
-            <button onclick="resetFilters()" class="px-5 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-semibold text-sm transition-colors">
-                Show All Games
+            <button onclick="resetFilters()" class="px-4 py-2 rounded-lg bg-[#181d27] hover:bg-[#202633] text-zinc-200 border border-[#2a313d] font-medium text-xs transition-colors">
+                Reset filters
             </button>
         </div>
 
     </main>
 
     <!-- Footer -->
-    <footer class="border-t border-slate-800/80 bg-slate-950 py-6 mt-12">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
-            <div class="flex items-center gap-2">
-                <span class="font-bold text-slate-300">Bliztennisnotbritish</span>
-                <span>•</span>
-                <span>Built for fast, clutter-free browser gaming.</span>
+    <footer class="border-t border-[#181c23] bg-[#090b0e] py-5 mt-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-zinc-500">
+            <div>
+                <span class="font-medium text-zinc-400">Bliztennisnotbritish</span>
             </div>
-            <div class="flex items-center gap-4">
-                <button onclick="scrollToTop()" class="hover:text-emerald-400 transition-colors flex items-center gap-1">
+            <div>
+                <button onclick="scrollToTop()" class="hover:text-zinc-200 transition-colors flex items-center gap-1">
                     <i data-lucide="arrow-up" class="w-3.5 h-3.5"></i>
-                    <span>Back to Top</span>
+                    <span>Top</span>
                 </button>
             </div>
         </div>
     </footer>
 
-    <!-- Game Player Modal (Theater Mode) -->
-    <div id="gameModal" class="fixed inset-0 z-50 hidden bg-slate-950/95 backdrop-blur-md flex-col">
+    <!-- Game Player Modal -->
+    <div id="gameModal" class="fixed inset-0 z-50 hidden bg-[#090b0e]/95 flex-col">
         <!-- Modal Top Controls Bar -->
-        <div class="flex items-center justify-between px-4 py-3 bg-slate-900 border-b border-slate-800 shrink-0">
-            <div class="flex items-center gap-3 min-w-0">
-                <button onclick="closeGameModal()" class="p-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 transition-colors" title="Back to Library">
-                    <i data-lucide="arrow-left" class="w-5 h-5"></i>
+        <div class="flex items-center justify-between px-4 py-2.5 bg-[#11151c] border-b border-[#202631] shrink-0">
+            <div class="flex items-center gap-2.5 min-w-0">
+                <button onclick="closeGameModal()" class="p-2 rounded-lg bg-[#181d27] hover:bg-[#222936] text-zinc-300 transition-colors" title="Back">
+                    <i data-lucide="arrow-left" class="w-4 h-4"></i>
                 </button>
                 <div class="truncate">
-                    <h3 id="modalGameTitle" class="text-base sm:text-lg font-bold text-white truncate">Game Title</h3>
-                    <p class="text-[11px] text-emerald-400 font-medium">Bliztennisnotbritish Arcade</p>
+                    <h3 id="modalGameTitle" class="text-sm sm:text-base font-semibold text-white truncate">Game Title</h3>
                 </div>
             </div>
 
-            <div class="flex items-center gap-2 shrink-0">
-                <!-- Favorite Toggle inside Player -->
-                <button id="modalFavBtn" onclick="toggleCurrentGameFavorite()" class="p-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 transition-colors" title="Favorite Game">
-                    <i data-lucide="heart" class="w-5 h-5"></i>
+            <div class="flex items-center gap-1.5 shrink-0">
+                <button onclick="downloadGameHtml()" class="hidden md:flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#181d27] hover:bg-[#222936] text-zinc-300 text-xs font-medium transition-colors" title="Download HTML">
+                    <i data-lucide="download" class="w-3.5 h-3.5"></i>
+                    <span>Download</span>
                 </button>
-                <!-- Reload Game -->
-                <button onclick="reloadGameFrame()" class="p-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 transition-colors" title="Reload Game">
-                    <i data-lucide="rotate-cw" class="w-5 h-5"></i>
+                <button id="modalFavBtn" onclick="toggleCurrentGameFavorite()" class="p-2 rounded-lg bg-[#181d27] hover:bg-[#222936] text-zinc-300 transition-colors" title="Save game">
+                    <i data-lucide="heart" class="w-4 h-4"></i>
                 </button>
-                <!-- Open in New Tab (about:blank cloak option) -->
-                <button onclick="openCloakedTab()" class="hidden sm:flex items-center gap-1.5 px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-semibold transition-colors" title="Open in Stealth Tab">
-                    <i data-lucide="external-link" class="w-4 h-4"></i>
-                    <span>New Tab</span>
+                <button onclick="reloadGameFrame()" class="p-2 rounded-lg bg-[#181d27] hover:bg-[#222936] text-zinc-300 transition-colors" title="Reload">
+                    <i data-lucide="rotate-cw" class="w-4 h-4"></i>
                 </button>
-                <!-- Fullscreen Toggle -->
-                <button onclick="toggleFullscreen()" class="flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-xs font-bold transition-colors">
-                    <i data-lucide="maximize" class="w-4 h-4"></i>
+                <button onclick="openCloakedTab()" class="hidden sm:flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#181d27] hover:bg-[#222936] text-zinc-300 text-xs font-medium transition-colors" title="Open in about:blank">
+                    <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+                    <span>about:blank</span>
+                </button>
+                <button onclick="toggleFullscreen()" class="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-amber-400 hover:bg-amber-300 text-zinc-950 text-xs font-semibold transition-colors">
+                    <i data-lucide="maximize" class="w-3.5 h-3.5"></i>
                     <span class="hidden sm:inline">Fullscreen</span>
                 </button>
-                <!-- Close Button -->
-                <button onclick="closeGameModal()" class="p-2.5 rounded-xl bg-rose-500/20 hover:bg-rose-500 text-rose-400 hover:text-white transition-colors ml-1" title="Close Game">
-                    <i data-lucide="x" class="w-5 h-5"></i>
+                <button onclick="closeGameModal()" class="p-2 rounded-lg bg-[#181d27] hover:bg-rose-500/20 text-zinc-400 hover:text-rose-400 transition-colors ml-0.5" title="Close">
+                    <i data-lucide="x" class="w-4 h-4"></i>
                 </button>
             </div>
         </div>
 
         <!-- Iframe Wrapper -->
         <div id="iframeContainer" class="relative flex-1 w-full bg-black flex items-center justify-center overflow-hidden">
-            <!-- Loading Spinner behind iframe -->
-            <div id="frameLoader" class="absolute inset-0 flex flex-col items-center justify-center pointer-events-none">
-                <div class="w-10 h-10 border-4 border-emerald-500/30 border-t-emerald-500 rounded-full animate-spin mb-3"></div>
-                <p class="text-xs text-slate-400 font-medium">Loading game...</p>
+            <div id="frameLoader" class="absolute inset-0 z-20 bg-[#090b0e] flex flex-col items-center justify-center">
+                <div class="w-8 h-8 border-2 border-zinc-700 border-t-amber-400 rounded-full animate-spin mb-2.5"></div>
+                <p id="loaderStatusText" class="text-xs text-zinc-400">Loading...</p>
             </div>
             <iframe 
                 id="gameFrame" 
-                src="about:blank" 
                 class="relative z-10 w-full h-full border-0" 
                 allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen" 
-                referrerpolicy="strict-origin-when-cross-origin" 
                 allowfullscreen>
             </iframe>
         </div>
     </div>
 
-    <!-- Toast Notification Box (Replaces alert) -->
-    <div id="toastNotification" class="fixed bottom-5 right-5 z-50 transform translate-y-20 opacity-0 transition-all duration-300 pointer-events-none">
-        <div class="bg-slate-800 border border-slate-700 text-white px-4 py-3 rounded-xl shadow-2xl flex items-center gap-2.5 text-sm font-medium">
-            <i data-lucide="info" class="w-4 h-4 text-emerald-400"></i>
-            <span id="toastMessage">Notification</span>
+    <!-- Toast Notification Box -->
+    <div id="toastNotification" class="fixed bottom-5 right-5 z-50 transform translate-y-20 opacity-0 transition-all duration-200 pointer-events-none">
+        <div class="bg-[#161a22] border border-[#2a313d] text-zinc-100 px-3.5 py-2.5 rounded-lg shadow-xl flex items-center gap-2 text-xs font-medium">
+            <i data-lucide="check" class="w-3.5 h-3.5 text-amber-400"></i>
+            <span id="toastMessage">Done</span>
         </div>
     </div>
 
     <script>
-        // Complete Game Database provided by user
-        const GAMES_DATA = [
-            { "name": "Retro Bowl", "game_url": "https://hfmanor.com/retro-bowl", "game_image_icon": "https://hfmanor.com/image/retro-bowl", "game_id": "retro-bowl" },
-            { "name": "Subway Surfers", "game_url": "https://hfmanor.com/subway-surfers", "game_image_icon": "https://hfmanor.com/image/subway-surfers", "game_id": "subway-surfers" },
-            { "name": "Basketball Stars", "game_url": "https://hfmanor.com/basketball-stars", "game_image_icon": "https://hfmanor.com/image/basketball-stars", "game_id": "basketball-stars" },
-            { "name": "Basket Random", "game_url": "https://hfmanor.com/basket-random", "game_image_icon": "https://hfmanor.com/image/basket-random", "game_id": "basket-random" },
-            { "name": "Stickman Hook", "game_url": "https://hfmanor.com/stickman-hook", "game_image_icon": "https://hfmanor.com/image/stickman-hook", "game_id": "stickman-hook" },
-            { "name": "Smash Karts", "game_url": "https://hfmanor.com/Smash Karts", "game_image_icon": "https://hfmanor.com/image/Smash Karts", "game_id": "Smash Karts" },
-            { "name": "Cookie Clicker", "game_url": "https://hfmanor.com/cookie-clicker", "game_image_icon": "https://hfmanor.com/image/cookie-clicker", "game_id": "cookie-clicker" },
-            { "name": "Moto X3M", "game_url": "https://hfmanor.com/moto-X3M", "game_image_icon": "https://hfmanor.com/image/moto-X3M", "game_id": "moto-X3M" },
-            { "name": "Bitlife", "game_url": "https://hfmanor.com/bitlife", "game_image_icon": "https://hfmanor.com/image/bitlife", "game_id": "bitlife" },
-            { "name": "Superhot", "game_url": "https://hfmanor.com/superhot", "game_image_icon": "https://hfmanor.com/image/superhot", "game_id": "superhot" },
-            { "name": "1v1lol", "game_url": "https://hfmanor.com/1v1lol", "game_image_icon": "https://hfmanor.com/image/1v1lol", "game_id": "1v1lol" },
-            { "name": "Roblox", "game_url": "https://hfmanor.com/roblox", "game_image_icon": "https://hfmanor.com/image/roblox", "game_id": "roblox" },
-            { "name": "Among Us", "game_url": "https://hfmanor.com/among-us", "game_image_icon": "https://hfmanor.com/image/among-us", "game_id": "among-us" },
-            { "name": "Snow Rider 3D", "game_url": "https://games.mathpapers.org/snowrider3d/index.html", "game_image_icon": "https://hfmanor.com/image/Snow Rider 3D", "game_id": "Snow Rider 3D" },
-            { "name": "Minecraft", "game_url": "https://hfmanor.com/Minecraft", "game_image_icon": "https://hfmanor.com/image/Minecraft", "game_id": "Minecraft" },
-            { "name": "Soundboard", "game_url": "https://hfmanor.com/soundboard", "game_image_icon": "https://hfmanor.com/image/soundboard", "game_id": "soundboard" },
-            { "name": "Madalin Stunt Cars 2", "game_url": "https://hfmanor.com/madalin-stunt-cars-2", "game_image_icon": "https://hfmanor.com/image/madalin-stunt-cars-2", "game_id": "madalin-stunt-cars-2" },
-            { "name": "Deepest Sword", "game_url": "https://hfmanor.com/deepest-sword", "game_image_icon": "https://hfmanor.com/image/deepest-sword", "game_id": "deepest-sword" },
-            { "name": "Soccer Skills", "game_url": "https://hfmanor.com/soccer-skills", "game_image_icon": "https://hfmanor.com/image/soccer-skills", "game_id": "soccer-skills" },
-            { "name": "Javascript Snake", "game_url": "https://hfmanor.com/javascript-snake", "game_image_icon": "https://hfmanor.com/image/javascript-snake", "game_id": "javascript-snake" },
-            { "name": "Basketbros Io", "game_url": "https://hfmanor.com/basketbros-io", "game_image_icon": "https://hfmanor.com/image/basketbros-io", "game_id": "basketbros-io" },
-            { "name": "Slitherio", "game_url": "https://hfmanor.com/slitherio", "game_image_icon": "https://hfmanor.com/image/slitherio", "game_id": "slitherio" },
-            { "name": "Fortnite", "game_url": "https://hfmanor.com/fortnite", "game_image_icon": "https://hfmanor.com/image/fortnite", "game_id": "fortnite" },
-            { "name": "Slope 2", "game_url": "https://hfmanor.com/slope-2", "game_image_icon": "https://hfmanor.com/image/slope-2", "game_id": "slope-2" },
-            { "name": "Madalin Stunt Cars 3", "game_url": "https://hfmanor.com/madalin-stunt-cars-3", "game_image_icon": "https://hfmanor.com/image/madalin-stunt-cars-3", "game_id": "madalin-stunt-cars-3" },
-            { "name": "Geodash", "game_url": "https://hfmanor.com/geodash", "game_image_icon": "https://hfmanor.com/image/geodash", "game_id": "geodash" },
-            { "name": "Stick Duel Battle", "game_url": "https://hfmanor.com/stick-duel-battle", "game_image_icon": "https://hfmanor.com/image/stick-duel-battle", "game_id": "stick-duel-battle" },
-            { "name": "Getaway Shootout", "game_url": "https://hfmanor.com/getaway-shootout", "game_image_icon": "https://hfmanor.com/image/getaway-shootout", "game_id": "getaway-shootout" },
-            { "name": "Cluster Rush", "game_url": "https://hfmanor.com/cluster-rush", "game_image_icon": "https://hfmanor.com/image/cluster-rush", "game_id": "cluster-rush" },
-            { "name": "Tunnel Rush", "game_url": "https://hfmanor.com/tunnel-rush", "game_image_icon": "https://hfmanor.com/image/tunnel-rush", "game_id": "tunnel-rush" },
-            { "name": "Tiny Fishing", "game_url": "https://hfmanor.com/tiny-fishing", "game_image_icon": "https://hfmanor.com/image/tiny-fishing", "game_id": "tiny-fishing" },
-            { "name": "Pixel Gun Survival", "game_url": "https://hfmanor.com/pixel-gun-survival", "game_image_icon": "https://hfmanor.com/image/pixel-gun-survival", "game_id": "pixel-gun-survival" },
-            { "name": "Aquapark Slides", "game_url": "https://hfmanor.com/aquapark-slides", "game_image_icon": "https://hfmanor.com/image/aquapark-slides", "game_id": "aquapark-slides" },
-            { "name": "Getting Over It", "game_url": "https://hfmanor.com/getting-over-it", "game_image_icon": "https://hfmanor.com/image/getting-over-it", "game_id": "getting-over-it" },
-            { "name": "Rocket League", "game_url": "https://hfmanor.com/Rocket-League", "game_image_icon": "https://hfmanor.com/image/Rocket-League", "game_id": "Rocket-League" },
-            { "name": "Doodle Jump", "game_url": "https://hfmanor.com/doodle-jump", "game_image_icon": "https://hfmanor.com/image/doodle-jump", "game_id": "doodle-jump" },
-            { "name": "Merge Round Racers", "game_url": "https://hfmanor.com/merge-round-racers", "game_image_icon": "https://hfmanor.com/image/merge-round-racers", "game_id": "merge-round-racers" },
-            { "name": "Bloxors", "game_url": "https://hfmanor.com/bloxors", "game_image_icon": "https://hfmanor.com/image/bloxors", "game_id": "bloxors" },
-            { "name": "Temple Run 2", "game_url": "https://hfmanor.com/temple-run-2", "game_image_icon": "https://hfmanor.com/image/temple-run-2", "game_id": "temple-run-2" },
-            { "name": "Google Feud", "game_url": "https://hfmanor.com/google-feud", "game_image_icon": "https://hfmanor.com/image/google-feud", "game_id": "google-feud" },
-            { "name": "Drift Boss", "game_url": "https://hfmanor.com/drift-boss", "game_image_icon": "https://hfmanor.com/image/drift-boss", "game_id": "drift-boss" },
-            { "name": "Soccer Random", "game_url": "https://hfmanor.com/soccer-random", "game_image_icon": "https://hfmanor.com/image/soccer-random", "game_id": "soccer-random" },
-            { "name": "Moto X3M Pool", "game_url": "https://hfmanor.com/moto-X3M-pool", "game_image_icon": "https://hfmanor.com/image/moto-X3M-pool", "game_id": "moto-X3M-pool" },
-            { "name": "Vex6", "game_url": "https://hfmanor.com/vex6", "game_image_icon": "https://hfmanor.com/image/vex6", "game_id": "vex6" },
-            { "name": "Blockpost", "game_url": "https://hfmanor.com/blockpost", "game_image_icon": "https://hfmanor.com/image/blockpost", "game_id": "blockpost" },
-            { "name": "Tanuki Sunset", "game_url": "https://hfmanor.com/tanuki-sunset", "game_image_icon": "https://hfmanor.com/image/tanuki-sunset", "game_id": "tanuki-sunset" },
-            { "name": "Crossyroad", "game_url": "https://hfmanor.com/crossyroad", "game_image_icon": "https://hfmanor.com/image/crossyroad", "game_id": "crossyroad" },
-            { "name": "Volley Random", "game_url": "https://hfmanor.com/volley-random", "game_image_icon": "https://hfmanor.com/image/volley-random", "game_id": "volley-random" },
-            { "name": "2048", "game_url": "https://hfmanor.com/2048", "game_image_icon": "https://hfmanor.com/image/2048", "game_id": "2048" },
-            { "name": "Monster Tracks", "game_url": "https://hfmanor.com/monster-tracks", "game_image_icon": "https://hfmanor.com/image/monster-tracks", "game_id": "monster-tracks" },
-            { "name": "Monkey Mart", "game_url": "https://hfmanor.com/Monkey Mart", "game_image_icon": "https://hfmanor.com/image/Monkey Mart", "game_id": "Monkey Mart" },
-            { "name": "Baldis Basics", "game_url": "https://hfmanor.com/baldis-basics", "game_image_icon": "https://hfmanor.com/image/baldis-basics", "game_id": "baldis-basics" },
-            { "name": "Worlds Hardest Game 2", "game_url": "https://hfmanor.com/worlds-hardest-game-2", "game_image_icon": "https://hfmanor.com/image/worlds-hardest-game-2", "game_id": "worlds-hardest-game-2" },
-            { "name": "Krunker", "game_url": "https://hfmanor.com/krunker", "game_image_icon": "https://hfmanor.com/image/krunker", "game_id": "krunker" },
-            { "name": "Drive Mad", "game_url": "https://hfmanor.com/drive-mad", "game_image_icon": "https://hfmanor.com/image/drive-mad", "game_id": "drive-mad" },
-            { "name": "Draw The Hill", "game_url": "https://hfmanor.com/draw-the-hill", "game_image_icon": "https://hfmanor.com/image/draw-the-hill", "game_id": "draw-the-hill" },
-            { "name": "Sm64", "game_url": "https://hfmanor.com/sm64", "game_image_icon": "https://hfmanor.com/image/sm64", "game_id": "sm64" },
-            { "name": "Ducklife4", "game_url": "https://hfmanor.com/ducklife4", "game_image_icon": "https://hfmanor.com/image/ducklife4", "game_id": "ducklife4" },
-            { "name": "Tactical Weapon Pack 2", "game_url": "https://hfmanor.com/tactical-weapon-pack-2", "game_image_icon": "https://hfmanor.com/image/tactical-weapon-pack-2", "game_id": "tactical-weapon-pack-2" },
-            { "name": "Scrapmetal", "game_url": "https://hfmanor.com/scrapmetal", "game_image_icon": "https://hfmanor.com/image/scrapmetal", "game_id": "scrapmetal" },
-            { "name": "Ovo", "game_url": "https://hfmanor.com/ovo", "game_image_icon": "https://hfmanor.com/image/ovo", "game_id": "ovo" },
-            { "name": "Stealingthediamond", "game_url": "https://hfmanor.com/stealingthediamond", "game_image_icon": "https://hfmanor.com/image/stealingthediamond", "game_id": "stealingthediamond" },
-            { "name": "Jetpack Joyride", "game_url": "https://hfmanor.com/jetpack-joyride", "game_image_icon": "https://hfmanor.com/image/jetpack-joyride", "game_id": "jetpack-joyride" },
-            { "name": "Fnaw", "game_url": "https://hfmanor.com/fnaw", "game_image_icon": "https://hfmanor.com/image/fnaw", "game_id": "fnaw" },
-            { "name": "Run 2", "game_url": "https://hfmanor.com/Run 2", "game_image_icon": "https://hfmanor.com/image/Run 2", "game_id": "Run 2" },
-            { "name": "Paper.io 2", "game_url": "https://hfmanor.com/Paper.io 2", "game_image_icon": "https://hfmanor.com/image/Paper.io 2", "game_id": "Paper.io 2" },
-            { "name": "Moto X3M Spooky", "game_url": "https://hfmanor.com/moto-X3M-spooky", "game_image_icon": "https://hfmanor.com/image/moto-X3M-spooky", "game_id": "moto-X3M-spooky" },
-            { "name": "Backrooms", "game_url": "https://hfmanor.com/backrooms", "game_image_icon": "https://hfmanor.com/image/backrooms", "game_id": "backrooms" },
-            { "name": "Five Nights At Freddy 1", "game_url": "https://hfmanor.com/five-nights-at-freddy-1", "game_image_icon": "https://hfmanor.com/image/five-nights-at-freddy-1", "game_id": "five-nights-at-freddy-1" },
-            { "name": "Tank Trouble 2", "game_url": "https://hfmanor.com/tank-trouble-2", "game_image_icon": "https://hfmanor.com/image/tank-trouble-2", "game_id": "tank-trouble-2" },
-            { "name": "Snowbattle", "game_url": "https://hfmanor.com/snowbattle", "game_image_icon": "https://hfmanor.com/image/snowbattle", "game_id": "snowbattle" },
-            { "name": "Run", "game_url": "https://hfmanor.com/run", "game_image_icon": "https://hfmanor.com/image/run", "game_id": "run" },
-            { "name": "Santy Is Home", "game_url": "https://hfmanor.com/santy-is-home", "game_image_icon": "https://hfmanor.com/image/santy-is-home", "game_id": "santy-is-home" },
-            { "name": "Rooftop Snipers", "game_url": "https://hfmanor.com/rooftop-snipers", "game_image_icon": "https://hfmanor.com/image/rooftop-snipers", "game_id": "rooftop-snipers" },
-            { "name": "Chrome Dino", "game_url": "https://hfmanor.com/chrome-dino", "game_image_icon": "https://hfmanor.com/image/chrome-dino", "game_id": "chrome-dino" },
-            { "name": "Hackertype", "game_url": "https://hfmanor.com/hackertype", "game_image_icon": "https://hfmanor.com/image/hackertype", "game_id": "hackertype" },
-            { "name": "Death Run 3d", "game_url": "https://hfmanor.com/death-run-3d", "game_image_icon": "https://hfmanor.com/image/death-run-3d", "game_id": "death-run-3d" },
-            { "name": "Sort The Court", "game_url": "https://hfmanor.com/sort-the-court", "game_image_icon": "https://hfmanor.com/image/sort-the-court", "game_id": "sort-the-court" },
-            { "name": "Grand Shift Auto", "game_url": "https://hfmanor.com/grand-shift-auto", "game_image_icon": "https://hfmanor.com/image/grand-shift-auto", "game_id": "grand-shift-auto" },
-            { "name": "Sushi Unroll", "game_url": "https://hfmanor.com/sushi-unroll", "game_image_icon": "https://hfmanor.com/image/sushi-unroll", "game_id": "sushi-unroll" },
-            { "name": "10 Minutes Till Dawn", "game_url": "https://hfmanor.com/10-minutes-till-dawn", "game_image_icon": "https://hfmanor.com/image/10-minutes-till-dawn", "game_id": "10-minutes-till-dawn" },
-            { "name": "Zombs Royale", "game_url": "https://hfmanor.com/zombs-royale", "game_image_icon": "https://hfmanor.com/image/zombs-royale", "game_id": "zombs-royale" },
-            { "name": "Miniputt", "game_url": "https://hfmanor.com/miniputt", "game_image_icon": "https://hfmanor.com/image/miniputt", "game_id": "miniputt" },
-            { "name": "Dragon Vs Bricks", "game_url": "https://hfmanor.com/dragon-vs-bricks", "game_image_icon": "https://hfmanor.com/image/dragon-vs-bricks", "game_id": "dragon-vs-bricks" },
-            { "name": "Drift Hunters", "game_url": "https://hfmanor.com/drift-hunters", "game_image_icon": "https://hfmanor.com/image/drift-hunters", "game_id": "drift-hunters" },
-            { "name": "Gun Spin", "game_url": "https://hfmanor.com/gun-spin", "game_image_icon": "https://hfmanor.com/image/gun-spin", "game_id": "gun-spin" },
-            { "name": "Backrooms 2d", "game_url": "https://hfmanor.com/backrooms-2d", "game_image_icon": "https://hfmanor.com/image/backrooms-2d", "game_id": "backrooms-2d" },
-            { "name": "Just Fall", "game_url": "https://hfmanor.com/just-fall", "game_image_icon": "https://hfmanor.com/image/just-fall", "game_id": "just-fall" },
-            { "name": "Dumbwaystodie", "game_url": "https://hfmanor.com/dumbwaystodie", "game_image_icon": "https://hfmanor.com/image/dumbwaystodie", "game_id": "dumbwaystodie" },
-            { "name": "Happy Wheels", "game_url": "https://hfmanor.com/happy-wheels", "game_image_icon": "https://hfmanor.com/image/happy-wheels", "game_id": "happy-wheels" },
-            { "name": "Funny Shooter 2", "game_url": "https://hfmanor.com/funny-shooter-2", "game_image_icon": "https://hfmanor.com/image/funny-shooter-2", "game_id": "funny-shooter-2" },
-            { "name": "Noob Steve Parkour", "game_url": "https://hfmanor.com/noob-steve-parkour", "game_image_icon": "https://hfmanor.com/image/noob-steve-parkour", "game_id": "noob-steve-parkour" },
-            { "name": "Shell Shockers", "game_url": "https://hfmanor.com/shell-shockers", "game_image_icon": "https://hfmanor.com/image/shell-shockers", "game_id": "shell-shockers" },
-            { "name": "Vex5", "game_url": "https://hfmanor.com/vex5", "game_image_icon": "https://hfmanor.com/image/vex5", "game_id": "vex5" },
-            { "name": "The Final Earth 2", "game_url": "https://hfmanor.com/the-final-earth-2", "game_image_icon": "https://hfmanor.com/image/the-final-earth-2", "game_id": "the-final-earth-2" },
-            { "name": "Hungry Lamu", "game_url": "https://hfmanor.com/hungry-lamu", "game_image_icon": "https://hfmanor.com/image/hungry-lamu", "game_id": "hungry-lamu" },
-            { "name": "Csgo Clicker", "game_url": "https://hfmanor.com/csgo-clicker", "game_image_icon": "https://hfmanor.com/image/csgo-clicker", "game_id": "csgo-clicker" },
-            { "name": "Vex7", "game_url": "https://hfmanor.com/vex7", "game_image_icon": "https://hfmanor.com/image/vex7", "game_id": "vex7" },
-            { "name": "The Hotel", "game_url": "https://hfmanor.com/the-hotel", "game_image_icon": "https://hfmanor.com/image/the-hotel", "game_id": "the-hotel" },
-            { "name": "A Small World Cup", "game_url": "https://hfmanor.com/a-small-world-cup", "game_image_icon": "https://hfmanor.com/image/a-small-world-cup", "game_id": "a-small-world-cup" },
-            { "name": "Five Nights At Freddy 2", "game_url": "https://hfmanor.com/five-nights-at-freddy-2", "game_image_icon": "https://hfmanor.com/image/five-nights-at-freddy-2", "game_id": "five-nights-at-freddy-2" },
-            { "name": "Burger And Frights", "game_url": "https://hfmanor.com/burger-and-frights", "game_image_icon": "https://hfmanor.com/image/burger-and-frights", "game_id": "burger-and-frights" },
-            { "name": "Sandboxels", "game_url": "https://hfmanor.com/sandboxels", "game_image_icon": "https://hfmanor.com/image/sandboxels", "game_id": "sandboxels" },
-            { "name": "Stick Merge", "game_url": "https://hfmanor.com/stick-merge", "game_image_icon": "https://hfmanor.com/image/stick-merge", "game_id": "stick-merge" },
-            { "name": "Friday Night Funkin'", "game_url": "https://hfmanor.com/Friday Night Funkin'", "game_image_icon": "https://hfmanor.com/image/Friday Night Funkin'", "game_id": "Friday Night Funkin'" },
-            { "name": "Meme2048", "game_url": "https://hfmanor.com/meme2048", "game_image_icon": "https://hfmanor.com/image/meme2048", "game_id": "meme2048" },
-            { "name": "Smokingbarrels", "game_url": "https://hfmanor.com/smokingbarrels", "game_image_icon": "https://hfmanor.com/image/smokingbarrels", "game_id": "smokingbarrels" },
-            { "name": "Call Of Ops", "game_url": "https://hfmanor.com/call-of-ops", "game_image_icon": "https://hfmanor.com/image/call-of-ops", "game_id": "call-of-ops" },
-            { "name": "Paper.io 1", "game_url": "https://hfmanor.com/paper.io-1", "game_image_icon": "https://hfmanor.com/image/paper.io-1", "game_id": "paper.io-1" },
-            { "name": "Time Shooter 3", "game_url": "https://hfmanor.com/time-shooter-3", "game_image_icon": "https://hfmanor.com/image/time-shooter-3", "game_id": "time-shooter-3" },
-            { "name": "Pixel Combat 2", "game_url": "https://hfmanor.com/pixel-combat-2", "game_image_icon": "https://hfmanor.com/image/pixel-combat-2", "game_id": "pixel-combat-2" },
-            { "name": "Moto X3M 2", "game_url": "https://hfmanor.com/moto-X3M-2", "game_image_icon": "https://hfmanor.com/image/moto-X3M-2", "game_id": "moto-X3M-2" },
-            { "name": "Idle Shark", "game_url": "https://hfmanor.com/idle-shark", "game_image_icon": "https://hfmanor.com/image/idle-shark", "game_id": "idle-shark" },
-            { "name": "Hextris", "game_url": "https://hfmanor.com/hextris", "game_image_icon": "https://hfmanor.com/image/hextris", "game_id": "hextris" },
-            { "name": "Flashtetris", "game_url": "https://hfmanor.com/flashtetris", "game_image_icon": "https://hfmanor.com/image/flashtetris", "game_id": "flashtetris" },
-            { "name": "Hill Climb Racing", "game_url": "https://hfmanor.com/hill-climb-racing", "game_image_icon": "https://hfmanor.com/image/hill-climb-racing", "game_id": "hill-climb-racing" },
-            { "name": "Hole.io", "game_url": "https://hfmanor.com/hole.io", "game_image_icon": "https://hfmanor.com/image/hole.io", "game_id": "hole.io" },
-            { "name": "Flappy 2048", "game_url": "https://hfmanor.com/flappy-2048", "game_image_icon": "https://hfmanor.com/image/flappy-2048", "game_id": "flappy-2048" },
-            { "name": "Unfairmario", "game_url": "https://hfmanor.com/unfairmario", "game_image_icon": "https://hfmanor.com/image/unfairmario", "game_id": "unfairmario" },
-            { "name": "Cut The Rope", "game_url": "https://hfmanor.com/Cut The Rope", "game_image_icon": "https://hfmanor.com/image/Cut The Rope", "game_id": "Cut The Rope" },
-            { "name": "Soldier Legend", "game_url": "https://hfmanor.com/soldier-legend", "game_image_icon": "https://hfmanor.com/image/soldier-legend", "game_id": "soldier-legend" },
-            { "name": "Papery Planes", "game_url": "https://hfmanor.com/papery-planes", "game_image_icon": "https://hfmanor.com/image/papery-planes", "game_id": "papery-planes" },
-            { "name": "Idle Breakout", "game_url": "https://hfmanor.com/idle-breakout", "game_image_icon": "https://hfmanor.com/image/idle-breakout", "game_id": "idle-breakout" },
-            { "name": "Ducklife3", "game_url": "https://hfmanor.com/ducklife3", "game_image_icon": "https://hfmanor.com/image/ducklife3", "game_id": "ducklife3" },
-            { "name": "Cars Simulator", "game_url": "https://hfmanor.com/cars-simulator", "game_image_icon": "https://hfmanor.com/image/cars-simulator", "game_id": "cars-simulator" },
-            { "name": "Knife Master", "game_url": "https://hfmanor.com/knife-master", "game_image_icon": "https://hfmanor.com/image/knife-master", "game_id": "knife-master" },
-            { "name": "Bacon May Die", "game_url": "https://hfmanor.com/bacon-may-die", "game_image_icon": "https://hfmanor.com/image/bacon-may-die", "game_id": "bacon-may-die" },
-            { "name": "Tomb Of The Mask", "game_url": "https://hfmanor.com/tomb-of-the-mask", "game_image_icon": "https://hfmanor.com/image/tomb-of-the-mask", "game_id": "tomb-of-the-mask" },
-            { "name": "Backrooms2d", "game_url": "https://hfmanor.com/backrooms2d", "game_image_icon": "https://hfmanor.com/image/backrooms2d", "game_id": "backrooms2d" },
-            { "name": "Mario", "game_url": "https://hfmanor.com/mario", "game_image_icon": "https://hfmanor.com/image/mario", "game_id": "mario" },
-            { "name": "Tacticalassasin2", "game_url": "https://hfmanor.com/tacticalassasin2", "game_image_icon": "https://hfmanor.com/image/tacticalassasin2", "game_id": "tacticalassasin2" },
-            { "name": "Generic Fishing Game", "game_url": "https://hfmanor.com/generic-fishing-game", "game_image_icon": "https://hfmanor.com/image/generic-fishing-game", "game_id": "generic-fishing-game" },
-            { "name": "Worlds Hardest Game", "game_url": "https://hfmanor.com/worlds-hardest-game", "game_image_icon": "https://hfmanor.com/image/worlds-hardest-game", "game_id": "worlds-hardest-game" },
-            { "name": "Riddleschool", "game_url": "https://hfmanor.com/riddleschool", "game_image_icon": "https://hfmanor.com/image/riddleschool", "game_id": "riddleschool" },
-            { "name": "Wordle", "game_url": "https://hfmanor.com/wordle", "game_image_icon": "https://hfmanor.com/image/wordle", "game_id": "wordle" },
-            { "name": "Elasticman", "game_url": "https://hfmanor.com/elasticman", "game_image_icon": "https://hfmanor.com/image/elasticman", "game_id": "elasticman" },
-            { "name": "Glass City", "game_url": "https://hfmanor.com/glass-city", "game_image_icon": "https://hfmanor.com/image/glass-city", "game_id": "glass-city" },
-            { "name": "A Dance Of Fire And Ice", "game_url": "https://hfmanor.com/a-dance-of-fire-and-ice", "game_image_icon": "https://hfmanor.com/image/a-dance-of-fire-and-ice", "game_id": "a-dance-of-fire-and-ice" },
-            { "name": "Deal Or No Deal", "game_url": "https://hfmanor.com/deal-or-no-deal", "game_image_icon": "https://hfmanor.com/image/deal-or-no-deal", "game_id": "deal-or-no-deal" },
-            { "name": "Doom", "game_url": "https://hfmanor.com/doom", "game_image_icon": "https://hfmanor.com/image/doom", "game_id": "doom" },
-            { "name": "N Gon", "game_url": "https://hfmanor.com/n-gon", "game_image_icon": "https://hfmanor.com/image/n-gon", "game_id": "n-gon" },
-            { "name": "Angry Sharks", "game_url": "https://hfmanor.com/angry-sharks", "game_image_icon": "https://hfmanor.com/image/angry-sharks", "game_id": "angry-sharks" },
-            { "name": "Popcat Classic", "game_url": "https://hfmanor.com/popcat-classic", "game_image_icon": "https://hfmanor.com/image/popcat-classic", "game_id": "popcat-classic" },
-            { "name": "Amazing Rope Police", "game_url": "https://hfmanor.com/amazing-rope-police", "game_image_icon": "https://hfmanor.com/image/amazing-rope-police", "game_id": "amazing-rope-police" },
-            { "name": "Spacebar Clicker", "game_url": "https://hfmanor.com/spacebar-clicker", "game_image_icon": "https://hfmanor.com/image/spacebar-clicker", "game_id": "spacebar-clicker" },
-            { "name": "Run 3", "game_url": "https://hfmanor.com/run 3", "game_image_icon": "https://hfmanor.com/image/run 3", "game_id": "run 3" },
-            { "name": "Eaglerjp", "game_url": "https://hfmanor.com/eaglerjp", "game_image_icon": "https://hfmanor.com/image/eaglerjp", "game_id": "eaglerjp" },
-            { "name": "Balldodge", "game_url": "https://hfmanor.com/balldodge", "game_image_icon": "https://hfmanor.com/image/balldodge", "game_id": "balldodge" },
-            { "name": "Theheist", "game_url": "https://hfmanor.com/theheist", "game_image_icon": "https://hfmanor.com/image/theheist", "game_id": "theheist" },
-            { "name": "Moto X3M Winter", "game_url": "https://hfmanor.com/moto-X3M-winter", "game_image_icon": "https://hfmanor.com/image/moto-X3M-winter", "game_id": "moto-X3M-winter" },
-            { "name": "Stickman Golf", "game_url": "https://hfmanor.com/stickman-golf", "game_image_icon": "https://hfmanor.com/image/stickman-golf", "game_id": "stickman-golf" },
-            { "name": "Happy Hop", "game_url": "https://hfmanor.com/happy-hop", "game_image_icon": "https://hfmanor.com/image/happy-hop", "game_id": "happy-hop" },
-            { "name": "Cut The Rope Holiday", "game_url": "https://hfmanor.com/Cut The Rope Holiday", "game_image_icon": "https://hfmanor.com/image/Cut The Rope Holiday", "game_id": "Cut The Rope Holiday" },
-            { "name": "Dante", "game_url": "https://hfmanor.com/dante", "game_image_icon": "https://hfmanor.com/image/dante", "game_id": "dante" },
-            { "name": "Tosstheturtle", "game_url": "https://hfmanor.com/tosstheturtle", "game_image_icon": "https://hfmanor.com/image/tosstheturtle", "game_id": "tosstheturtle" },
-            { "name": "Stack", "game_url": "https://hfmanor.com/stack", "game_image_icon": "https://hfmanor.com/image/stack", "game_id": "stack" },
-            { "name": "You Are Bezos", "game_url": "https://hfmanor.com/you-are-bezos", "game_image_icon": "https://hfmanor.com/image/you-are-bezos", "game_id": "you-are-bezos" },
-            { "name": "Bad Ice Cream 3", "game_url": "https://hfmanor.com/bad-ice-cream-3", "game_image_icon": "https://hfmanor.com/image/bad-ice-cream-3", "game_id": "bad-ice-cream-3" },
-            { "name": "Spelunky", "game_url": "https://hfmanor.com/spelunky", "game_image_icon": "https://hfmanor.com/image/spelunky", "game_id": "spelunky" },
-            { "name": "Time Shooter 2", "game_url": "https://hfmanor.com/time-shooter-2", "game_image_icon": "https://hfmanor.com/image/time-shooter-2", "game_id": "time-shooter-2" },
-            { "name": "Awesometanks2", "game_url": "https://hfmanor.com/awesometanks2", "game_image_icon": "https://hfmanor.com/image/awesometanks2", "game_id": "awesometanks2" },
-            { "name": "Sky Car Stunt", "game_url": "https://hfmanor.com/sky-car-stunt", "game_image_icon": "https://hfmanor.com/image/sky-car-stunt", "game_id": "sky-car-stunt" },
-            { "name": "Goodnight", "game_url": "https://hfmanor.com/goodnight", "game_image_icon": "https://hfmanor.com/image/goodnight", "game_id": "goodnight" },
-            { "name": "Infinite Craft", "game_url": "https://hfmanor.com/infinite-craft", "game_image_icon": "https://hfmanor.com/image/infinite-craft", "game_id": "infinite-craft" },
-            { "name": "Earntodie", "game_url": "https://hfmanor.com/earntodie", "game_image_icon": "https://hfmanor.com/image/earntodie", "game_id": "earntodie" },
-            { "name": "Tube Jumpers", "game_url": "https://hfmanor.com/tube-jumpers", "game_image_icon": "https://hfmanor.com/image/tube-jumpers", "game_id": "tube-jumpers" },
-            { "name": "Hoops", "game_url": "https://hfmanor.com/hoops", "game_image_icon": "https://hfmanor.com/image/hoops", "game_id": "hoops" },
-            { "name": "Cupcake2048", "game_url": "https://hfmanor.com/cupcake2048", "game_image_icon": "https://hfmanor.com/image/cupcake2048", "game_id": "cupcake2048" },
-            { "name": "Impossiblequiz", "game_url": "https://hfmanor.com/impossiblequiz", "game_image_icon": "https://hfmanor.com/image/impossiblequiz", "game_id": "impossiblequiz" },
-            { "name": "Rolly Vortex", "game_url": "https://hfmanor.com/rolly-vortex", "game_image_icon": "https://hfmanor.com/image/rolly-vortex", "game_id": "rolly-vortex" },
-            { "name": "Checkers", "game_url": "https://hfmanor.com/checkers", "game_image_icon": "https://hfmanor.com/image/checkers", "game_id": "checkers" },
-            { "name": "Kitchen Gun Game", "game_url": "https://hfmanor.com/kitchen-gun-game", "game_image_icon": "https://hfmanor.com/image/kitchen-gun-game", "game_id": "kitchen-gun-game" },
-            { "name": "Bottle Flip 3d", "game_url": "https://hfmanor.com/bottle-flip-3d", "game_image_icon": "https://hfmanor.com/image/bottle-flip-3d", "game_id": "bottle-flip-3d" },
-            { "name": "Bobtherobber2", "game_url": "https://hfmanor.com/bobtherobber2", "game_image_icon": "https://hfmanor.com/image/bobtherobber2", "game_id": "bobtherobber2" },
-            { "name": "Robuxclicker", "game_url": "https://hfmanor.com/robuxclicker", "game_image_icon": "https://hfmanor.com/image/robuxclicker", "game_id": "robuxclicker" },
-            { "name": "Precision Client", "game_url": "https://hfmanor.com/precision-client", "game_image_icon": "https://hfmanor.com/image/precision-client", "game_id": "precision-client" },
-            { "name": "Subway Surfers Ny", "game_url": "https://hfmanor.com/subway-surfers-ny", "game_image_icon": "https://hfmanor.com/image/subway-surfers-ny", "game_id": "subway-surfers-ny" },
-            { "name": "Alienhominid", "game_url": "https://hfmanor.com/alienhominid", "game_image_icon": "https://hfmanor.com/image/alienhominid", "game_id": "alienhominid" },
-            { "name": "Circlo", "game_url": "https://hfmanor.com/circlo", "game_image_icon": "https://hfmanor.com/image/circlo", "game_id": "circlo" },
-            { "name": "Stickwar", "game_url": "https://hfmanor.com/stickwar", "game_image_icon": "https://hfmanor.com/image/stickwar", "game_id": "stickwar" },
-            { "name": "Papasburgeria", "game_url": "https://hfmanor.com/papasburgeria", "game_image_icon": "https://hfmanor.com/image/papasburgeria", "game_id": "papasburgeria" },
-            { "name": "Frying Nemo", "game_url": "https://hfmanor.com/frying-nemo", "game_image_icon": "https://hfmanor.com/image/frying-nemo", "game_id": "frying-nemo" },
-            { "name": "Bloons Tower Defense 5", "game_url": "https://hfmanor.com/Bloons Tower Defense 5", "game_image_icon": "https://hfmanor.com/image/Bloons Tower Defense 5", "game_id": "Bloons Tower Defense 5" },
-            { "name": "HexGL", "game_url": "https://hfmanor.com/HexGL", "game_image_icon": "https://hfmanor.com/image/HexGL", "game_id": "HexGL" },
-            { "name": "Push Your Luck", "game_url": "https://hfmanor.com/push-your-luck", "game_image_icon": "https://hfmanor.com/image/push-your-luck", "game_id": "push-your-luck" },
-            { "name": "Snowball", "game_url": "https://hfmanor.com/snowball", "game_image_icon": "https://hfmanor.com/image/snowball", "game_id": "snowball" },
-            { "name": "Slime Rush Td", "game_url": "https://hfmanor.com/slime-rush-td", "game_image_icon": "https://hfmanor.com/image/slime-rush-td", "game_id": "slime-rush-td" },
-            { "name": "Doge2048", "game_url": "https://hfmanor.com/doge2048", "game_image_icon": "https://hfmanor.com/image/doge2048", "game_id": "doge2048" },
-            { "name": "Ltf3", "game_url": "https://hfmanor.com/ltf3", "game_image_icon": "https://hfmanor.com/image/ltf3", "game_id": "ltf3" },
-            { "name": "Push The Square", "game_url": "https://hfmanor.com/push-the-square", "game_image_icon": "https://hfmanor.com/image/push-the-square", "game_id": "push-the-square" },
-            { "name": "Bus and subway", "game_url": "https://hfmanor.com/bus and subway", "game_image_icon": "https://hfmanor.com/image/bus and subway", "game_id": "bus and subway" },
-            { "name": "Vex4", "game_url": "https://hfmanor.com/vex4", "game_image_icon": "https://hfmanor.com/image/vex4", "game_id": "vex4" },
-            { "name": "Learntofly2", "game_url": "https://hfmanor.com/learntofly2", "game_image_icon": "https://hfmanor.com/image/learntofly2", "game_id": "learntofly2" },
-            { "name": "Thisistheonlylevel", "game_url": "https://hfmanor.com/thisistheonlylevel", "game_image_icon": "https://hfmanor.com/image/thisistheonlylevel", "game_id": "thisistheonlylevel" },
-            { "name": "Bad Ice Cream 2", "game_url": "https://hfmanor.com/bad-ice-cream-2", "game_image_icon": "https://hfmanor.com/image/bad-ice-cream-2", "game_id": "bad-ice-cream-2" },
-            { "name": "Grindcraft", "game_url": "https://hfmanor.com/grindcraft", "game_image_icon": "https://hfmanor.com/image/grindcraft", "game_id": "grindcraft" },
-            { "name": "Riddleschool2", "game_url": "https://hfmanor.com/riddleschool2", "game_image_icon": "https://hfmanor.com/image/riddleschool2", "game_id": "riddleschool2" },
-            { "name": "Cut The Rope TR", "game_url": "https://hfmanor.com/Cut The Rope TR", "game_image_icon": "https://hfmanor.com/image/Cut The Rope TR", "game_id": "Cut The Rope TR" },
-            { "name": "Escapingtheprison", "game_url": "https://hfmanor.com/escapingtheprison", "game_image_icon": "https://hfmanor.com/image/escapingtheprison", "game_id": "escapingtheprison" },
-            { "name": "Fruit Ninja", "game_url": "https://hfmanor.com/fruit-ninja", "game_image_icon": "https://hfmanor.com/image/fruit-ninja", "game_id": "fruit-ninja" },
-            { "name": "Stationmeltdown", "game_url": "https://hfmanor.com/stationmeltdown", "game_image_icon": "https://hfmanor.com/image/stationmeltdown", "game_id": "stationmeltdown" },
-            { "name": "Craftmine", "game_url": "https://hfmanor.com/craftmine", "game_image_icon": "https://hfmanor.com/image/craftmine", "game_id": "craftmine" },
-            { "name": "Eel Slap", "game_url": "https://hfmanor.com/eel-slap", "game_image_icon": "https://hfmanor.com/image/eel-slap", "game_id": "eel-slap" },
-            { "name": "Portalflash", "game_url": "https://hfmanor.com/portalflash", "game_image_icon": "https://hfmanor.com/image/portalflash", "game_id": "portalflash" },
-            { "name": "Station 141", "game_url": "https://hfmanor.com/station-141", "game_image_icon": "https://hfmanor.com/image/station-141", "game_id": "station-141" },
-            { "name": "Edge Surf", "game_url": "https://hfmanor.com/edge-surf", "game_image_icon": "https://hfmanor.com/image/edge-surf", "game_id": "edge-surf" },
-            { "name": "Fairsquares", "game_url": "https://hfmanor.com/fairsquares", "game_image_icon": "https://hfmanor.com/image/fairsquares", "game_id": "fairsquares" },
-            { "name": "Planetlife", "game_url": "https://hfmanor.com/planetlife", "game_image_icon": "https://hfmanor.com/image/planetlife", "game_id": "planetlife" },
-            { "name": "Edgenotfound", "game_url": "https://hfmanor.com/edgenotfound", "game_image_icon": "https://hfmanor.com/image/edgenotfound", "game_id": "edgenotfound" },
-            { "name": "Slope", "game_url": "https://hfmanor.com/slope", "game_image_icon": "https://hfmanor.com/image/slope", "game_id": "slope" },
-            { "name": "Waterworks", "game_url": "https://hfmanor.com/waterworks", "game_image_icon": "https://hfmanor.com/image/waterworks", "game_id": "waterworks" },
-            { "name": "Solitaire", "game_url": "https://hfmanor.com/solitaire", "game_image_icon": "https://hfmanor.com/image/solitaire", "game_id": "solitaire" },
-            { "name": "Bloons Tower Defense", "game_url": "https://hfmanor.com/Bloons Tower Defense", "game_image_icon": "https://hfmanor.com/image/Bloons Tower Defense", "game_id": "Bloons Tower Defense" },
-            { "name": "Wallsmash", "game_url": "https://hfmanor.com/wallsmash", "game_image_icon": "https://hfmanor.com/image/wallsmash", "game_id": "wallsmash" },
-            { "name": "Dogeminer2", "game_url": "https://hfmanor.com/Dogeminer2", "game_image_icon": "https://hfmanor.com/image/Dogeminer2", "game_id": "Dogeminer2" },
-            { "name": "Connect3", "game_url": "https://hfmanor.com/connect3", "game_image_icon": "https://hfmanor.com/image/connect3", "game_id": "connect3" },
-            { "name": "Hexempire", "game_url": "https://hfmanor.com/hexempire", "game_image_icon": "https://hfmanor.com/image/hexempire", "game_id": "hexempire" },
-            { "name": "Adrenalinechallenge", "game_url": "https://hfmanor.com/adrenalinechallenge", "game_image_icon": "https://hfmanor.com/image/adrenalinechallenge", "game_id": "adrenalinechallenge" },
-            { "name": "Bloons Tower Defense 4", "game_url": "https://hfmanor.com/Bloons Tower Defense 4", "game_image_icon": "https://hfmanor.com/image/Bloons Tower Defense 4", "game_id": "Bloons Tower Defense 4" },
-            { "name": "Om Bounce", "game_url": "https://hfmanor.com/om-bounce", "game_image_icon": "https://hfmanor.com/image/om-bounce", "game_id": "om-bounce" },
-            { "name": "Kittencannon", "game_url": "https://hfmanor.com/kittencannon", "game_image_icon": "https://hfmanor.com/image/kittencannon", "game_id": "kittencannon" },
-            { "name": "Flappy plane", "game_url": "https://hfmanor.com/flappy plane", "game_image_icon": "https://hfmanor.com/image/flappy plane", "game_id": "flappy plane" },
-            { "name": "Spacegarden", "game_url": "https://hfmanor.com/spacegarden", "game_image_icon": "https://hfmanor.com/image/spacegarden", "game_id": "spacegarden" },
-            { "name": "Astray", "game_url": "https://hfmanor.com/astray", "game_image_icon": "https://hfmanor.com/image/astray", "game_id": "astray" },
-            { "name": "Tiny Islands", "game_url": "https://hfmanor.com/tiny-islands", "game_image_icon": "https://hfmanor.com/image/tiny-islands", "game_id": "tiny-islands" },
-            { "name": "Blacholesquare", "game_url": "https://hfmanor.com/blacholesquare", "game_image_icon": "https://hfmanor.com/image/blacholesquare", "game_id": "blacholesquare" },
-            { "name": "Bonkio", "game_url": "https://hfmanor.com/bonkio", "game_image_icon": "https://hfmanor.com/image/bonkio", "game_id": "bonkio" },
-            { "name": "Defend The Tank", "game_url": "https://hfmanor.com/defend-the-tank", "game_image_icon": "https://hfmanor.com/image/defend-the-tank", "game_id": "defend-the-tank" },
-            { "name": "Matrixrampage", "game_url": "https://hfmanor.com/matrixrampage", "game_image_icon": "https://hfmanor.com/image/matrixrampage", "game_id": "matrixrampage" },
-            { "name": "Particle Clicker", "game_url": "https://hfmanor.com/particle-clicker", "game_image_icon": "https://hfmanor.com/image/particle-clicker", "game_id": "particle-clicker" },
-            { "name": "Runner", "game_url": "https://hfmanor.com/runner", "game_image_icon": "https://hfmanor.com/image/runner", "game_id": "runner" },
-            { "name": "Level13", "game_url": "https://hfmanor.com/level13", "game_image_icon": "https://hfmanor.com/image/level13", "game_id": "level13" },
-            { "name": "Tv Static", "game_url": "https://hfmanor.com/tv-static", "game_image_icon": "https://hfmanor.com/image/tv-static", "game_id": "tv-static" },
-            { "name": "Synesthesia", "game_url": "https://hfmanor.com/synesthesia", "game_image_icon": "https://hfmanor.com/image/synesthesia", "game_id": "synesthesia" },
-            { "name": "OfflineParadise", "game_url": "https://hfmanor.com/OfflineParadise", "game_image_icon": "https://hfmanor.com/image/OfflineParadise", "game_id": "OfflineParadise" },
-            { "name": "Minesweeper", "game_url": "https://hfmanor.com/minesweeper", "game_image_icon": "https://hfmanor.com/image/minesweeper", "game_id": "minesweeper" },
-            { "name": "Doctor Acorn2", "game_url": "https://hfmanor.com/doctor-acorn2", "game_image_icon": "https://hfmanor.com/image/doctor-acorn2", "game_id": "doctor-acorn2" },
-            { "name": "Hardware Tycoon", "game_url": "https://hfmanor.com/hardware-tycoon", "game_image_icon": "https://hfmanor.com/image/hardware-tycoon", "game_id": "hardware-tycoon" },
-            { "name": "Rabbit Samurai2", "game_url": "https://hfmanor.com/rabbit-samurai2", "game_image_icon": "https://hfmanor.com/image/rabbit-samurai2", "game_id": "rabbit-samurai2" },
-            { "name": "Thebattle", "game_url": "https://hfmanor.com/thebattle", "game_image_icon": "https://hfmanor.com/image/thebattle", "game_id": "thebattle" },
-            { "name": "Rolling Forests", "game_url": "https://hfmanor.com/rolling-forests", "game_image_icon": "https://hfmanor.com/image/rolling-forests", "game_id": "rolling-forests" },
-            { "name": "Exo", "game_url": "https://hfmanor.com/exo", "game_image_icon": "https://hfmanor.com/image/exo", "game_id": "exo" },
-            { "name": "Marvinspectrum", "game_url": "https://hfmanor.com/marvinspectrum", "game_image_icon": "https://hfmanor.com/image/marvinspectrum", "game_id": "marvinspectrum" },
-            { "name": "Endlesswar3", "game_url": "https://hfmanor.com/endlesswar3", "game_image_icon": "https://hfmanor.com/image/endlesswar3", "game_id": "endlesswar3" },
-            { "name": "Twitch Tetris", "game_url": "https://hfmanor.com/twitch-tetris", "game_image_icon": "https://hfmanor.com/image/twitch-tetris", "game_id": "twitch-tetris" },
-            { "name": "Bloons Tower Defense 2", "game_url": "https://hfmanor.com/Bloons Tower Defense 2", "game_image_icon": "https://hfmanor.com/image/Bloons Tower Defense 2", "game_id": "Bloons Tower Defense 2" },
-            { "name": "Helicopter", "game_url": "https://hfmanor.com/helicopter", "game_image_icon": "https://hfmanor.com/image/helicopter", "game_id": "helicopter" },
-            { "name": "Factoryballs", "game_url": "https://hfmanor.com/factoryballs", "game_image_icon": "https://hfmanor.com/image/factoryballs", "game_id": "factoryballs" },
-            { "name": "Go Ball", "game_url": "https://hfmanor.com/go-ball", "game_image_icon": "https://hfmanor.com/image/go-ball", "game_id": "go-ball" },
-            { "name": "Btts", "game_url": "https://hfmanor.com/btts", "game_image_icon": "https://hfmanor.com/image/btts", "game_id": "btts" },
-            { "name": "Swerve", "game_url": "https://hfmanor.com/swerve", "game_image_icon": "https://hfmanor.com/image/swerve", "game_id": "swerve" },
-            { "name": "1", "game_url": "https://hfmanor.com/1", "game_image_icon": "https://hfmanor.com/image/1", "game_id": "1" },
-            { "name": "Wolf2d", "game_url": "https://hfmanor.com/wolf2d", "game_image_icon": "https://hfmanor.com/image/wolf2d", "game_id": "wolf2d" },
-            { "name": "DOOMORI", "game_url": "https://hfmanor.com/DOOMORI", "game_image_icon": "https://hfmanor.com/image/DOOMORI", "game_id": "DOOMORI" },
-            { "name": "Ninjavsevilcorp", "game_url": "https://hfmanor.com/ninjavsevilcorp", "game_image_icon": "https://hfmanor.com/image/ninjavsevilcorp", "game_id": "ninjavsevilcorp" },
-            { "name": "Handshakes", "game_url": "https://hfmanor.com/handshakes", "game_image_icon": "https://hfmanor.com/image/handshakes", "game_id": "handshakes" },
-            { "name": "Fancypantsadventures", "game_url": "https://hfmanor.com/fancypantsadventures", "game_image_icon": "https://hfmanor.com/image/fancypantsadventures", "game_id": "fancypantsadventures" },
-            { "name": "Fireboywatergirlforesttemple", "game_url": "https://hfmanor.com/fireboywatergirlforesttemple", "game_image_icon": "https://hfmanor.com/image/fireboywatergirlforesttemple", "game_id": "fireboywatergirlforesttemple" },
-            { "name": "Interactivebuddy", "game_url": "https://hfmanor.com/interactivebuddy", "game_image_icon": "https://hfmanor.com/image/interactivebuddy", "game_id": "interactivebuddy" },
-            { "name": "Shotinthedark", "game_url": "https://hfmanor.com/shotinthedark", "game_image_icon": "https://hfmanor.com/image/shotinthedark", "game_id": "shotinthedark" },
-            { "name": "Stack Bump 3d", "game_url": "https://hfmanor.com/stack-bump-3d", "game_image_icon": "https://hfmanor.com/image/stack-bump-3d", "game_id": "stack-bump-3d" },
-            { "name": "Zigzag", "game_url": "https://hfmanor.com/zigzag", "game_image_icon": "https://hfmanor.com/image/zigzag", "game_id": "zigzag" },
-            { "name": "Iceagebaby", "game_url": "https://hfmanor.com/iceagebaby", "game_image_icon": "https://hfmanor.com/image/iceagebaby", "game_id": "iceagebaby" },
-            { "name": "Rabbit Samurai", "game_url": "https://hfmanor.com/rabbit-samurai", "game_image_icon": "https://hfmanor.com/image/rabbit-samurai", "game_id": "rabbit-samurai" },
-            { "name": "Duke Nukem 2", "game_url": "https://hfmanor.com/duke-nukem-2", "game_image_icon": "https://hfmanor.com/image/duke-nukem-2", "game_id": "duke-nukem-2" },
-            { "name": "Space Company", "game_url": "https://hfmanor.com/space-company", "game_image_icon": "https://hfmanor.com/image/space-company", "game_id": "space-company" },
-            { "name": "Ninja", "game_url": "https://hfmanor.com/ninja", "game_image_icon": "https://hfmanor.com/image/ninja", "game_id": "ninja" },
-            { "name": "Amidst The Clouds", "game_url": "https://hfmanor.com/amidst-the-clouds", "game_image_icon": "https://hfmanor.com/image/amidst-the-clouds", "game_id": "amidst-the-clouds" },
-            { "name": "Wolf3d", "game_url": "https://hfmanor.com/wolf3d", "game_image_icon": "https://hfmanor.com/image/wolf3d", "game_id": "wolf3d" },
-            { "name": "Stormthehouse2", "game_url": "https://hfmanor.com/stormthehouse2", "game_image_icon": "https://hfmanor.com/image/stormthehouse2", "game_id": "stormthehouse2" },
-            { "name": "Xx142 B2exe", "game_url": "https://hfmanor.com/xx142-b2exe", "game_image_icon": "https://hfmanor.com/image/xx142-b2exe", "game_id": "xx142-b2exe" },
-            { "name": "Supermarioconstruct", "game_url": "https://hfmanor.com/supermarioconstruct", "game_image_icon": "https://hfmanor.com/image/supermarioconstruct", "game_id": "supermarioconstruct" },
-            { "name": "Vex3", "game_url": "https://hfmanor.com/vex3", "game_image_icon": "https://hfmanor.com/image/vex3", "game_id": "vex3" },
-            { "name": "Greybox", "game_url": "https://hfmanor.com/greybox", "game_image_icon": "https://hfmanor.com/image/greybox", "game_id": "greybox" },
-            { "name": "Google Snake", "game_url": "https://hfmanor.com/google-snake", "game_image_icon": "https://hfmanor.com/image/google-snake", "game_id": "google-snake" },
-            { "name": "X Trial Racing", "game_url": "https://hfmanor.com/x-trial-racing", "game_image_icon": "https://hfmanor.com/image/x-trial-racing", "game_id": "x-trial-racing" },
-            { "name": "Dodge", "game_url": "https://hfmanor.com/dodge", "game_image_icon": "https://hfmanor.com/image/dodge", "game_id": "dodge" },
-            { "name": "Missiles", "game_url": "https://hfmanor.com/missiles", "game_image_icon": "https://hfmanor.com/image/missiles", "game_id": "missiles" },
-            { "name": "The Final Earth", "game_url": "https://hfmanor.com/the-final-earth", "game_image_icon": "https://hfmanor.com/image/the-final-earth", "game_id": "the-final-earth" },
-            { "name": "Superautopets", "game_url": "https://hfmanor.com/superautopets", "game_image_icon": "https://hfmanor.com/image/superautopets", "game_id": "superautopets" },
-            { "name": "Vex2", "game_url": "https://hfmanor.com/vex2", "game_image_icon": "https://hfmanor.com/image/vex2", "game_id": "vex2" },
-            { "name": "Townscaper", "game_url": "https://hfmanor.com/townscaper", "game_image_icon": "https://hfmanor.com/image/townscaper", "game_id": "townscaper" },
-            { "name": "My Rusty Submarine", "game_url": "https://hfmanor.com/my-rusty-submarine", "game_image_icon": "https://hfmanor.com/image/my-rusty-submarine", "game_id": "my-rusty-submarine" },
-            { "name": "Canyon Defense", "game_url": "https://hfmanor.com/canyon-defense", "game_image_icon": "https://hfmanor.com/image/canyon-defense", "game_id": "canyon-defense" },
-            { "name": "Align 4", "game_url": "https://hfmanor.com/align-4", "game_image_icon": "https://hfmanor.com/image/align-4", "game_id": "align-4" },
-            { "name": "Cell Machine", "game_url": "https://hfmanor.com/cell-machine", "game_image_icon": "https://hfmanor.com/image/cell-machine", "game_id": "cell-machine" },
-            { "name": "Overwatch", "game_url": "https://hfmanor.com/overwatch", "game_image_icon": "https://hfmanor.com/image/overwatch", "game_id": "overwatch" },
-            { "name": "Polybranch", "game_url": "https://hfmanor.com/polybranch", "game_image_icon": "https://hfmanor.com/image/polybranch", "game_id": "polybranch" },
-            { "name": "100ng", "game_url": "https://hfmanor.com/100ng", "game_image_icon": "https://hfmanor.com/image/100ng", "game_id": "100ng" },
-            { "name": "Scratcharia", "game_url": "https://hfmanor.com/scratcharia", "game_image_icon": "https://hfmanor.com/image/scratcharia", "game_id": "scratcharia" },
-            { "name": "Piclient", "game_url": "https://hfmanor.com/piclient", "game_image_icon": "https://hfmanor.com/image/piclient", "game_id": "piclient" },
-            { "name": "Highrisehop", "game_url": "https://hfmanor.com/highrisehop", "game_image_icon": "https://hfmanor.com/image/highrisehop", "game_id": "highrisehop" },
-            { "name": "Ns Shaft", "game_url": "https://hfmanor.com/ns-shaft", "game_image_icon": "https://hfmanor.com/image/ns-shaft", "game_id": "ns-shaft" },
-            { "name": "Cannon Basketball 4", "game_url": "https://hfmanor.com/cannon-basketball-4", "game_image_icon": "https://hfmanor.com/image/cannon-basketball-4", "game_id": "cannon-basketball-4" },
-            { "name": "Stickman Boost", "game_url": "https://hfmanor.com/stickman-boost", "game_image_icon": "https://hfmanor.com/image/stickman-boost", "game_id": "stickman-boost" },
-            { "name": "Boxhead2play", "game_url": "https://hfmanor.com/boxhead2play", "game_image_icon": "https://hfmanor.com/image/boxhead2play", "game_id": "boxhead2play" },
-            { "name": "Learntofly", "game_url": "https://hfmanor.com/learntofly", "game_image_icon": "https://hfmanor.com/image/learntofly", "game_id": "learntofly" },
-            { "name": "Weavesilk", "game_url": "https://hfmanor.com/weavesilk", "game_image_icon": "https://hfmanor.com/image/weavesilk", "game_id": "weavesilk" },
-            { "name": "Riddletransfer", "game_url": "https://hfmanor.com/riddletransfer", "game_image_icon": "https://hfmanor.com/image/riddletransfer", "game_id": "riddletransfer" },
-            { "name": "Evolution", "game_url": "https://hfmanor.com/evolution", "game_image_icon": "https://hfmanor.com/image/evolution", "game_id": "evolution" },
-            { "name": "Cubefield", "game_url": "https://hfmanor.com/cubefield", "game_image_icon": "https://hfmanor.com/image/cubefield", "game_id": "cubefield" },
-            { "name": "Riddletransfer2", "game_url": "https://hfmanor.com/riddletransfer2", "game_image_icon": "https://hfmanor.com/image/riddletransfer2", "game_id": "riddletransfer2" },
-            { "name": "Legacyflashgames", "game_url": "https://hfmanor.com/legacyflashgames", "game_image_icon": "https://hfmanor.com/image/legacyflashgames", "game_id": "legacyflashgames" },
-            { "name": "Champion Island", "game_url": "https://hfmanor.com/champion-island", "game_image_icon": "https://hfmanor.com/image/champion-island", "game_id": "champion-island" },
-            { "name": "Kirkaio", "game_url": "https://hfmanor.com/kirkaio", "game_image_icon": "https://hfmanor.com/image/kirkaio", "game_id": "kirkaio" },
-            { "name": "Shogunshowdown", "game_url": "https://hfmanor.com/shogunshowdown", "game_image_icon": "https://hfmanor.com/image/shogunshowdown", "game_id": "shogunshowdown" },
-            { "name": "Riddleschool5", "game_url": "https://hfmanor.com/riddleschool5", "game_image_icon": "https://hfmanor.com/image/riddleschool5", "game_id": "riddleschool5" },
-            { "name": "Flippy Fish", "game_url": "https://hfmanor.com/flippy-fish", "game_image_icon": "https://hfmanor.com/image/flippy-fish", "game_id": "flippy-fish" },
-            { "name": "Fantasy Dash", "game_url": "https://hfmanor.com/fantasy-dash", "game_image_icon": "https://hfmanor.com/image/fantasy-dash", "game_id": "fantasy-dash" },
-            { "name": "Iron dash", "game_url": "https://hfmanor.com/iron dash", "game_image_icon": "https://hfmanor.com/image/iron dash", "game_id": "iron dash" },
-            { "name": "Creativekillchamber", "game_url": "https://hfmanor.com/creativekillchamber", "game_image_icon": "https://hfmanor.com/image/creativekillchamber", "game_id": "creativekillchamber" },
-            { "name": "Core Ball", "game_url": "https://hfmanor.com/core-ball", "game_image_icon": "https://hfmanor.com/image/core-ball", "game_id": "core-ball" },
-            { "name": "Avalanche", "game_url": "https://hfmanor.com/avalanche", "game_image_icon": "https://hfmanor.com/image/avalanche", "game_id": "avalanche" },
-            { "name": "Georgeandtheprinter", "game_url": "https://hfmanor.com/georgeandtheprinter", "game_image_icon": "https://hfmanor.com/image/georgeandtheprinter", "game_id": "georgeandtheprinter" },
-            { "name": "Pigeon Ascent", "game_url": "https://hfmanor.com/pigeon-ascent", "game_image_icon": "https://hfmanor.com/image/pigeon-ascent", "game_id": "pigeon-ascent" },
-            { "name": "Gravity Soccer", "game_url": "https://hfmanor.com/gravity-soccer", "game_image_icon": "https://hfmanor.com/image/gravity-soccer", "game_id": "gravity-soccer" },
-            { "name": "Ages Of Conflict", "game_url": "https://hfmanor.com/ages-of-conflict", "game_image_icon": "https://hfmanor.com/image/ages-of-conflict", "game_id": "ages-of-conflict" },
-            { "name": "Riddleschool4", "game_url": "https://hfmanor.com/riddleschool4", "game_image_icon": "https://hfmanor.com/image/riddleschool4", "game_id": "riddleschool4" },
-            { "name": "Adarkroom", "game_url": "https://hfmanor.com/adarkroom", "game_image_icon": "https://hfmanor.com/image/adarkroom", "game_id": "adarkroom" },
-            { "name": "Riddleschool3", "game_url": "https://hfmanor.com/riddleschool3", "game_image_icon": "https://hfmanor.com/image/riddleschool3", "game_id": "riddleschool3" },
-            { "name": "Eggy Car", "game_url": "https://hfmanor.com/eggy-car", "game_image_icon": "https://hfmanor.com/image/eggy-car", "game_id": "eggy-car" },
-            { "name": "Yohoho", "game_url": "https://hfmanor.com/yohoho", "game_image_icon": "https://hfmanor.com/image/yohoho", "game_id": "yohoho" },
-            { "name": "9007199254740992", "game_url": "https://hfmanor.com/9007199254740992", "game_image_icon": "https://hfmanor.com/image/9007199254740992", "game_id": "9007199254740992" },
-            { "name": "Mindustry", "game_url": "https://hfmanor.com/mindustry", "game_image_icon": "https://hfmanor.com/image/mindustry", "game_id": "mindustry" },
-            { "name": "2048 Multitask", "game_url": "https://hfmanor.com/2048-multitask", "game_image_icon": "https://hfmanor.com/image/2048-multitask", "game_id": "2048-multitask" },
-            { "name": "Chill Radio", "game_url": "https://hfmanor.com/chill-radio", "game_image_icon": "https://hfmanor.com/image/chill-radio", "game_id": "chill-radio" },
-            { "name": "There Is No Game", "game_url": "https://hfmanor.com/there-is-no-game", "game_image_icon": "https://hfmanor.com/image/there-is-no-game", "game_id": "there-is-no-game" },
-            { "name": "Throwrocks", "game_url": "https://hfmanor.com/throwrocks", "game_image_icon": "https://hfmanor.com/image/throwrocks", "game_id": "throwrocks" },
-            { "name": "Ballistic Chickens", "game_url": "https://hfmanor.com/ballistic-chickens", "game_image_icon": "https://hfmanor.com/image/ballistic-chickens", "game_id": "ballistic-chickens" },
-            { "name": "Linerider", "game_url": "https://hfmanor.com/linerider", "game_image_icon": "https://hfmanor.com/image/linerider", "game_id": "linerider" },
-            { "name": "Bigredbutton", "game_url": "https://hfmanor.com/bigredbutton", "game_image_icon": "https://hfmanor.com/image/bigredbutton", "game_id": "bigredbutton" },
-            { "name": "Resent Client", "game_url": "https://hfmanor.com/resent-client", "game_image_icon": "https://hfmanor.com/image/resent-client", "game_id": "resent-client" },
-            { "name": "Trimps", "game_url": "https://hfmanor.com/Trimps", "game_image_icon": "https://hfmanor.com/image/Trimps", "game_id": "Trimps" },
-            { "name": "CMM Client", "game_url": "https://hfmanor.com/CMM Client", "game_image_icon": "https://hfmanor.com/image/CMM Client", "game_id": "CMM Client" },
-            { "name": "Plants vs zombies 1", "game_url": "https://hfmanor.com/plants vs zombies 1", "game_image_icon": "https://hfmanor.com/image/plants vs zombies 1", "game_id": "plants vs zombies 1" },
-            { "name": "Pandemic2", "game_url": "https://hfmanor.com/pandemic2", "game_image_icon": "https://hfmanor.com/image/pandemic2", "game_id": "pandemic2" },
-            { "name": "99balls", "game_url": "https://hfmanor.com/99balls", "game_image_icon": "https://hfmanor.com/image/99balls", "game_id": "99balls" },
-            { "name": "Yoshifabrication", "game_url": "https://hfmanor.com/yoshifabrication", "game_image_icon": "https://hfmanor.com/image/yoshifabrication", "game_id": "yoshifabrication" },
-            { "name": "Gimme The Airpod", "game_url": "https://hfmanor.com/gimme-the-airpod", "game_image_icon": "https://hfmanor.com/image/gimme-the-airpod", "game_id": "gimme-the-airpod" },
-            { "name": "ShapeShootout", "game_url": "https://hfmanor.com/ShapeShootout", "game_image_icon": "https://hfmanor.com/image/ShapeShootout", "game_id": "ShapeShootout" },
-            { "name": "Webretro", "game_url": "https://hfmanor.com/webretro", "game_image_icon": "https://hfmanor.com/image/webretro", "game_id": "webretro" },
-            { "name": "Breakingthebank", "game_url": "https://hfmanor.com/breakingthebank", "game_image_icon": "https://hfmanor.com/image/breakingthebank", "game_id": "breakingthebank" },
-            { "name": "Protektor", "game_url": "https://hfmanor.com/protektor", "game_image_icon": "https://hfmanor.com/image/protektor", "game_id": "protektor" },
-            { "name": "Championarcher", "game_url": "https://hfmanor.com/championarcher", "game_image_icon": "https://hfmanor.com/image/championarcher", "game_id": "championarcher" },
-            { "name": "Just One Boss", "game_url": "https://hfmanor.com/just-one-boss", "game_image_icon": "https://hfmanor.com/image/just-one-boss", "game_id": "just-one-boss" },
-            { "name": "Blackknight", "game_url": "https://hfmanor.com/blackknight", "game_image_icon": "https://hfmanor.com/image/blackknight", "game_id": "blackknight" },
-            { "name": "Slope Ball", "game_url": "https://hfmanor.com/slope-ball", "game_image_icon": "https://hfmanor.com/image/slope-ball", "game_id": "slope-ball" },
-            { "name": "Fake Virus", "game_url": "https://hfmanor.com/fake-virus", "game_image_icon": "https://hfmanor.com/image/fake-virus", "game_id": "fake-virus" },
-            { "name": "Fleeingthecomplex", "game_url": "https://hfmanor.com/fleeingthecomplex", "game_image_icon": "https://hfmanor.com/image/fleeingthecomplex", "game_id": "fleeingthecomplex" },
-            { "name": "Evil Glitch", "game_url": "https://hfmanor.com/evil-glitch", "game_image_icon": "https://hfmanor.com/image/evil-glitch", "game_id": "evil-glitch" },
-            { "name": "Adventure Drivers", "game_url": "https://hfmanor.com/adventure-drivers", "game_image_icon": "https://hfmanor.com/image/adventure-drivers", "game_id": "adventure-drivers" },
-            { "name": "Battleforgondor", "game_url": "https://hfmanor.com/battleforgondor", "game_image_icon": "https://hfmanor.com/image/battleforgondor", "game_id": "battleforgondor" },
-            { "name": "Sleepingbeauty", "game_url": "https://hfmanor.com/sleepingbeauty", "game_image_icon": "https://hfmanor.com/image/sleepingbeauty", "game_id": "sleepingbeauty" },
-            { "name": "Papaspizzaria", "game_url": "https://hfmanor.com/papaspizzaria", "game_image_icon": "https://hfmanor.com/image/papaspizzaria", "game_id": "papaspizzaria" },
-            { "name": "Spinningrat", "game_url": "https://hfmanor.com/spinningrat", "game_image_icon": "https://hfmanor.com/image/spinningrat", "game_id": "spinningrat" },
-            { "name": "Ruffle", "game_url": "https://hfmanor.com/ruffle", "game_image_icon": "https://hfmanor.com/image/ruffle", "game_id": "ruffle" },
-            { "name": "Mineblocks", "game_url": "https://hfmanor.com/mineblocks", "game_image_icon": "https://hfmanor.com/image/mineblocks", "game_id": "mineblocks" },
-            { "name": "Nsresurgence", "game_url": "https://hfmanor.com/nsresurgence", "game_image_icon": "https://hfmanor.com/image/nsresurgence", "game_id": "nsresurgence" },
-            { "name": "Bad Ice Cream", "game_url": "https://hfmanor.com/bad-ice-cream", "game_image_icon": "https://hfmanor.com/image/bad-ice-cream", "game_id": "bad-ice-cream" },
-            { "name": "Hba", "game_url": "https://hfmanor.com/hba", "game_image_icon": "https://hfmanor.com/image/hba", "game_id": "hba" },
-            { "name": "Froggys Battle", "game_url": "https://hfmanor.com/froggys-battle", "game_image_icon": "https://hfmanor.com/image/froggys-battle", "game_id": "froggys-battle" },
-            { "name": "Scooperia", "game_url": "https://hfmanor.com/scooperia", "game_image_icon": "https://hfmanor.com/image/scooperia", "game_id": "scooperia" },
-            { "name": "Sand Game", "game_url": "https://hfmanor.com/sand-game", "game_image_icon": "https://hfmanor.com/image/sand-game", "game_id": "sand-game" },
-            { "name": "DogeMiner", "game_url": "https://hfmanor.com/DogeMiner", "game_image_icon": "https://hfmanor.com/image/DogeMiner", "game_id": "DogeMiner" },
-            { "name": "Achievementunlocked", "game_url": "https://hfmanor.com/achievementunlocked", "game_image_icon": "https://hfmanor.com/image/achievementunlocked", "game_id": "achievementunlocked" },
-            { "name": "Ltf Idle", "game_url": "https://hfmanor.com/ltf-idle", "game_image_icon": "https://hfmanor.com/image/ltf-idle", "game_id": "ltf-idle" },
-            { "name": "Iceagebaby2", "game_url": "https://hfmanor.com/iceagebaby2", "game_image_icon": "https://hfmanor.com/image/iceagebaby2", "game_id": "iceagebaby2" },
-            { "name": "Osu!", "game_url": "https://hfmanor.com/osu!", "game_image_icon": "https://hfmanor.com/image/osu!", "game_id": "osu!" },
-            { "name": "Flappy Bird", "game_url": "https://hfmanor.com/flappy-bird", "game_image_icon": "https://hfmanor.com/image/flappy-bird", "game_id": "flappy-bird" },
-            { "name": "Veloce", "game_url": "https://hfmanor.com/veloce", "game_image_icon": "https://hfmanor.com/image/veloce", "game_id": "veloce" },
-            { "name": "Geojump", "game_url": "https://hfmanor.com/geojump", "game_image_icon": "https://hfmanor.com/image/geojump", "game_id": "geojump" },
-            { "name": "Geoneondash", "game_url": "https://hfmanor.com/geoneondash", "game_image_icon": "https://hfmanor.com/image/geoneondash", "game_id": "geoneondash" },
-            { "name": "Poom", "game_url": "https://hfmanor.com/poom", "game_image_icon": "https://hfmanor.com/image/poom", "game_id": "poom" },
-            { "name": "Idledices", "game_url": "https://hfmanor.com/idledices", "game_image_icon": "https://hfmanor.com/image/idledices", "game_id": "idledices" },
-            { "name": "Shuttledeck", "game_url": "https://hfmanor.com/shuttledeck", "game_image_icon": "https://hfmanor.com/image/shuttledeck", "game_id": "shuttledeck" },
-            { "name": "1v1space", "game_url": "https://hfmanor.com/1v1space", "game_image_icon": "https://hfmanor.com/image/1v1space", "game_id": "1v1space" },
-            { "name": "Superfowlist", "game_url": "https://hfmanor.com/superfowlist", "game_image_icon": "https://hfmanor.com/image/superfowlist", "game_id": "superfowlist" },
-            { "name": "Game Inside", "game_url": "https://hfmanor.com/game-inside", "game_image_icon": "https://hfmanor.com/image/game-inside", "game_id": "game-inside" },
-            { "name": "Angelunder", "game_url": "https://hfmanor.com/angelunder", "game_image_icon": "https://hfmanor.com/image/angelunder", "game_id": "angelunder" },
-            { "name": "Geodashlite", "game_url": "https://hfmanor.com/geodashlite", "game_image_icon": "https://hfmanor.com/image/geodashlite", "game_id": "geodashlite" },
-            { "name": "Dune", "game_url": "https://hfmanor.com/dune", "game_image_icon": "https://hfmanor.com/image/dune", "game_id": "dune" },
-            { "name": "Spill It", "game_url": "https://hfmanor.com/spill-it", "game_image_icon": "https://hfmanor.com/image/spill-it", "game_id": "spill-it" },
-            { "name": "Happy Glass 1", "game_url": "https://hfmanor.com/happy-glass-1", "game_image_icon": "https://hfmanor.com/image/happy-glass-1", "game_id": "happy-glass-1" },
-            { "name": "Dreadhead Parkout", "game_url": "https://hfmanor.com/dreadhead-parkout", "game_image_icon": "https://hfmanor.com/image/dreadhead-parkout", "game_id": "dreadhead-parkout" },
-            { "name": "Route Digger", "game_url": "https://hfmanor.com/route-digger", "game_image_icon": "https://hfmanor.com/image/route-digger", "game_id": "route-digger" }
+        /**
+         * ULTIMATE GAME STASH (UGS) SINGLE-FILE REPOSITORY ENGINE
+         * Instead of loading blocked external website URLs, this engine fetches the raw
+         * standalone HTML file code from the Ultimate Game Stash (`ugs-singlefile`)
+         * repository and injects it directly into the sandbox/about:blank document.
+         */
+        const UGS_CDN_BASES = [
+            'https://cdn.jsdelivr.net/gh/bubbls/ugs-singlefile@main',
+            'https://cdn.jsdelivr.net/gh/bubbls/ugs-singlefile@main/UGS-Files'
+        ];
+
+        // Curated & Complete Ultimate Game Stash Single-File Catalog (file_id maps to `cl<id>.html`)
+        const UGS_GAMES = [
+            { id: 'clretrobowl', name: 'Retro Bowl', category: 'Sports' },
+            { id: 'clretrobowlcollege', name: 'Retro Bowl College', category: 'Sports' },
+            { id: 'clsubwaysurfers', name: 'Subway Surfers', category: 'Runner' },
+            { id: 'clslope', name: 'Slope', category: 'Arcade' },
+            { id: 'clslope2', name: 'Slope 2', category: 'Arcade' },
+            { id: 'clslopeball', name: 'Slope Ball', category: 'Arcade' },
+            { id: 'clbasketballstars', name: 'Basketball Stars', category: 'Sports' },
+            { id: 'clbasketrandom', name: 'Basket Random', category: 'Sports' },
+            { id: 'clbasketbros', name: 'Basket Bros', category: 'Sports' },
+            { id: 'clstickmanhook', name: 'Stickman Hook', category: 'Action' },
+            { id: 'clsmashkarts', name: 'Smash Karts', category: 'Multiplayer' },
+            { id: 'clcookieclicker', name: 'Cookie Clicker', category: 'Clicker' },
+            { id: 'clmotox3m', name: 'Moto X3M', category: 'Racing' },
+            { id: 'clmotox3m2', name: 'Moto X3M 2', category: 'Racing' },
+            { id: 'clmotox3mpoolparty', name: 'Moto X3M Pool Party', category: 'Racing' },
+            { id: 'clmotox3mspookyland', name: 'Moto X3M Spooky Land', category: 'Racing' },
+            { id: 'clmotox3mwinter', name: 'Moto X3M Winter', category: 'Racing' },
+            { id: 'clbitlife', name: 'BitLife', category: 'Simulation' },
+            { id: 'clsuperhot', name: 'SUPERHOT', category: 'Action' },
+            { id: 'cl1v1lol', name: '1v1.LOL', category: 'Shooter' },
+            { id: 'clamongus', name: 'Among Us', category: 'Action' },
+            { id: 'clsnowrider3d', name: 'Snow Rider 3D', category: 'Arcade' },
+            { id: 'cleaglercraft188', name: 'Minecraft (Eaglercraft 1.8.8)', category: 'Sandbox' },
+            { id: 'cleaglercraft152', name: 'Minecraft (Eaglercraft 1.5.2)', category: 'Sandbox' },
+            { id: 'clmadalinstuntcars2', name: 'Madalin Stunt Cars 2', category: 'Racing' },
+            { id: 'clmadalinstuntcars3', name: 'Madalin Stunt Cars 3', category: 'Racing' },
+            { id: 'cldeepestsword', name: 'Deepest Sword', category: 'Adventure' },
+            { id: 'clsoccerskills', name: 'Soccer Skills World Cup', category: 'Sports' },
+            { id: 'clsoccerrandom', name: 'Soccer Random', category: 'Sports' },
+            { id: 'clvolleyrandom', name: 'Volley Random', category: 'Sports' },
+            { id: 'clboxingrandom', name: 'Boxing Random', category: 'Sports' },
+            { id: 'clslitherio', name: 'Slither.io', category: 'Arcade' },
+            { id: 'clgeometrydash', name: 'Geometry Dash', category: 'Arcade' },
+            { id: 'clgeometrydashlite', name: 'Geometry Dash Lite', category: 'Arcade' },
+            { id: 'clgetawayshootout', name: 'Getaway Shootout', category: 'Action' },
+            { id: 'clclusterrush', name: 'Cluster Rush', category: 'Action' },
+            { id: 'cltunnelrush', name: 'Tunnel Rush', category: 'Arcade' },
+            { id: 'cltunnelrush2', name: 'Tunnel Rush 2', category: 'Arcade' },
+            { id: 'cltinyfishing', name: 'Tiny Fishing', category: 'Clicker' },
+            { id: 'claquaparkio', name: 'Aquapark.io', category: 'Arcade' },
+            { id: 'clgettingoverit', name: 'Getting Over It', category: 'Platformer' },
+            { id: 'cldoodlejump', name: 'Doodle Jump', category: 'Arcade' },
+            { id: 'clbloxorz', name: 'Bloxorz', category: 'Puzzle' },
+            { id: 'cltemplerun2', name: 'Temple Run 2', category: 'Runner' },
+            { id: 'cldriftboss', name: 'Drift Boss', category: 'Racing' },
+            { id: 'cldrifthunters', name: 'Drift Hunters', category: 'Racing' },
+            { id: 'cldrivemad', name: 'Drive Mad', category: 'Racing' },
+            { id: 'clvex3', name: 'Vex 3', category: 'Platformer' },
+            { id: 'clvex4', name: 'Vex 4', category: 'Platformer' },
+            { id: 'clvex5', name: 'Vex 5', category: 'Platformer' },
+            { id: 'clvex6', name: 'Vex 6', category: 'Platformer' },
+            { id: 'clvex7', name: 'Vex 7', category: 'Platformer' },
+            { id: 'clvex8', name: 'Vex 8', category: 'Platformer' },
+            { id: 'clcrossyroad', name: 'Crossy Road', category: 'Arcade' },
+            { id: 'cl2048', name: '2048', category: 'Puzzle' },
+            { id: 'cl2048cupcakes', name: '2048 Cupcakes', category: 'Puzzle' },
+            { id: 'clmonkeymart', name: 'Monkey Mart', category: 'Simulation' },
+            { id: 'clbaldisbasics', name: "Baldi's Basics", category: 'Horror' },
+            { id: 'clworldshardestgame', name: "World's Hardest Game", category: 'Puzzle' },
+            { id: 'clworldshardestgame2', name: "World's Hardest Game 2", category: 'Puzzle' },
+            { id: 'clsm64', name: 'Super Mario 64', category: 'Retro' },
+            { id: 'clducklife', name: 'Duck Life', category: 'Adventure' },
+            { id: 'clducklife2', name: 'Duck Life 2', category: 'Adventure' },
+            { id: 'clducklife3', name: 'Duck Life 3', category: 'Adventure' },
+            { id: 'clducklife4', name: 'Duck Life 4', category: 'Adventure' },
+            { id: 'clovo', name: 'OvO', category: 'Platformer' },
+            { id: 'clovo2', name: 'OvO 2', category: 'Platformer' },
+            { id: 'cljetpackjoyride', name: 'Jetpack Joyride', category: 'Runner' },
+            { id: 'clrun', name: 'Run 1', category: 'Runner' },
+            { id: 'clrun2', name: 'Run 2', category: 'Runner' },
+            { id: 'clrun3', name: 'Run 3', category: 'Runner' },
+            { id: 'clpaperio2', name: 'Paper.io 2', category: 'Arcade' },
+            { id: 'clbackrooms', name: 'The Backrooms', category: 'Horror' },
+            { id: 'clfnaf1', name: "Five Nights at Freddy's 1", category: 'Horror' },
+            { id: 'clfnaf2', name: "Five Nights at Freddy's 2", category: 'Horror' },
+            { id: 'clfnaf3', name: "Five Nights at Freddy's 3", category: 'Horror' },
+            { id: 'clfnaf4', name: "Five Nights at Freddy's 4", category: 'Horror' },
+            { id: 'cltanktrouble2', name: 'Tank Trouble 2', category: 'Action' },
+            { id: 'clrooftopsnipers', name: 'Rooftop Snipers', category: 'Action' },
+            { id: 'clrooftopsnipers2', name: 'Rooftop Snipers 2', category: 'Action' },
+            { id: 'clchromedino', name: 'Chrome Dino', category: 'Runner' },
+            { id: 'cldeathrun3d', name: 'Death Run 3D', category: 'Arcade' },
+            { id: 'cl10minutestilldawn', name: '10 Minutes Till Dawn', category: 'Action' },
+            { id: 'clgunspin', name: 'Gun Spin', category: 'Arcade' },
+            { id: 'cljustfalllol', name: 'JustFall.LOL', category: 'Arcade' },
+            { id: 'clhappywheels', name: 'Happy Wheels', category: 'Action' },
+            { id: 'clfunnyshooter2', name: 'Funny Shooter 2', category: 'Shooter' },
+            { id: 'clshellshockers', name: 'Shell Shockers', category: 'Shooter' },
+            { id: 'clasmallworldcup', name: 'A Small World Cup', category: 'Sports' },
+            { id: 'clsandboxels', name: 'Sandboxels', category: 'Sandbox' },
+            { id: 'clstickmerge', name: 'Stick Merge', category: 'Action' },
+            { id: 'clfnf', name: "Friday Night Funkin'", category: 'Rhythm' },
+            { id: 'cltimeshooter2', name: 'Time Shooter 2', category: 'Shooter' },
+            { id: 'cltimeshooter3', name: 'Time Shooter 3: SWAT', category: 'Shooter' },
+            { id: 'clhextris', name: 'Hextris', category: 'Puzzle' },
+            { id: 'cltetris', name: 'Tetris', category: 'Puzzle' },
+            { id: 'clhillclimbracing', name: 'Hill Climb Racing', category: 'Racing' },
+            { id: 'clholeio', name: 'Hole.io', category: 'Arcade' },
+            { id: 'clcuttherope', name: 'Cut the Rope', category: 'Puzzle' },
+            { id: 'clidlebreakout', name: 'Idle Breakout', category: 'Clicker' },
+            { id: 'cltombofthemask', name: 'Tomb of the Mask', category: 'Arcade' },
+            { id: 'clwordle', name: 'Wordle Unlimited', category: 'Puzzle' },
+            { id: 'cladanceoffireandice', name: 'A Dance of Fire and Ice', category: 'Rhythm' },
+            { id: 'cldoom', name: 'DOOM (1993)', category: 'Shooter' },
+            { id: 'clngon', name: 'n-gon', category: 'Action' },
+            { id: 'clstack', name: 'Stack', category: 'Arcade' },
+            { id: 'clbadicecream', name: 'Bad Ice Cream', category: 'Arcade' },
+            { id: 'clbadicecream2', name: 'Bad Ice Cream 2', category: 'Arcade' },
+            { id: 'clbadicecream3', name: 'Bad Ice Cream 3', category: 'Arcade' },
+            { id: 'clinfinitecraft', name: 'Infinite Craft', category: 'Sandbox' },
+            { id: 'clearntodie', name: 'Earn to Die', category: 'Racing' },
+            { id: 'clearntodie2', name: 'Earn to Die 2', category: 'Racing' },
+            { id: 'cltubejumpers', name: 'Tube Jumpers', category: 'Action' },
+            { id: 'climpossiblequiz', name: 'The Impossible Quiz', category: 'Puzzle' },
+            { id: 'clcheckers', name: 'Checkers', category: 'Board' },
+            { id: 'clchess', name: 'Chess', category: 'Board' },
+            { id: 'clbobtherobber2', name: 'Bob The Robber 2', category: 'Adventure' },
+            { id: 'clstickwar', name: 'Stick War', category: 'Strategy' },
+            { id: 'clstickwarlegacy', name: 'Stick War Legacy', category: 'Strategy' },
+            { id: 'clpapasburgeria', name: "Papa's Burgeria", category: 'Simulation' },
+            { id: 'clpapaspizzeria', name: "Papa's Pizzeria", category: 'Simulation' },
+            { id: 'clpapasfreezeria', name: "Papa's Freezeria", category: 'Simulation' },
+            { id: 'clpapastacomia', name: "Papa's Taco Mia", category: 'Simulation' },
+            { id: 'clbtd1', name: 'Bloons Tower Defense 1', category: 'Strategy' },
+            { id: 'clbtd2', name: 'Bloons Tower Defense 2', category: 'Strategy' },
+            { id: 'clbtd3', name: 'Bloons Tower Defense 3', category: 'Strategy' },
+            { id: 'clbtd4', name: 'Bloons Tower Defense 4', category: 'Strategy' },
+            { id: 'clbtd5', name: 'Bloons Tower Defense 5', category: 'Strategy' },
+            { id: 'cllearntofly', name: 'Learn to Fly', category: 'Arcade' },
+            { id: 'cllearntofly2', name: 'Learn to Fly 2', category: 'Arcade' },
+            { id: 'cllearntofly3', name: 'Learn to Fly 3', category: 'Arcade' },
+            { id: 'clfruitninja', name: 'Fruit Ninja', category: 'Arcade' },
+            { id: 'cledgesurf', name: 'Edge Surf', category: 'Arcade' },
+            { id: 'clsolitaire', name: 'Solitaire', category: 'Board' },
+            { id: 'cldogeminer', name: 'Doge Miner', category: 'Clicker' },
+            { id: 'cldogeminer2', name: 'Doge Miner 2', category: 'Clicker' },
+            { id: 'clminesweeper', name: 'Minesweeper', category: 'Puzzle' },
+            { id: 'clfireboyandwatergirl1', name: 'Fireboy & Watergirl: Forest Temple', category: 'Puzzle' },
+            { id: 'clfireboyandwatergirl2', name: 'Fireboy & Watergirl: Light Temple', category: 'Puzzle' },
+            { id: 'clfireboyandwatergirl3', name: 'Fireboy & Watergirl: Ice Temple', category: 'Puzzle' },
+            { id: 'clfireboyandwatergirl4', name: 'Fireboy & Watergirl: Crystal Temple', category: 'Puzzle' },
+            { id: 'clgooglesnake', name: 'Google Snake', category: 'Arcade' },
+            { id: 'cltownscaper', name: 'Townscaper', category: 'Sandbox' },
+            { id: 'clcoreball', name: 'Core Ball', category: 'Arcade' },
+            { id: 'cladarkroom', name: 'A Dark Room', category: 'Adventure' },
+            { id: 'cleggycar', name: 'Eggy Car', category: 'Racing' },
+            { id: 'clthereisnogame', name: 'There Is No Game', category: 'Puzzle' },
+            { id: 'cllinerider', name: 'Line Rider', category: 'Sandbox' },
+            { id: 'clpvz', name: 'Plants vs. Zombies', category: 'Strategy' },
+            { id: 'clflappybird', name: 'Flappy Bird', category: 'Arcade' },
+            { id: 'closu', name: 'osu! Web', category: 'Rhythm' },
+            { id: 'clbreakingthebank', name: 'Henry Stickmin: Breaking the Bank', category: 'Adventure' },
+            { id: 'clescapingtheprison', name: 'Henry Stickmin: Escaping the Prison', category: 'Adventure' },
+            { id: 'clstealingthediamond', name: 'Henry Stickmin: Stealing the Diamond', category: 'Adventure' },
+            { id: 'clinfiltratingtheairship', name: 'Henry Stickmin: Infiltrating the Airship', category: 'Adventure' },
+            { id: 'clfleeingthecomplex', name: 'Henry Stickmin: Fleeing the Complex', category: 'Adventure' },
+            { id: 'clterraria', name: 'Terraria (Scratch Port)', category: 'Sandbox' },
+            { id: 'clceleste', name: 'Celeste Classic', category: 'Platformer' },
+            { id: 'clhollowknight', name: 'Hollow Knight Web', category: 'Adventure' },
+            { id: 'clundertale', name: 'Undertale', category: 'RPG' },
+            { id: 'cldeltarune', name: 'Deltarune', category: 'RPG' },
+            { id: 'clcuphead', name: 'Cuphead', category: 'Action' },
+            { id: 'clsupermario63', name: 'Super Mario 63', category: 'Platformer' },
+            { id: 'clsupersmashflash2', name: 'Super Smash Flash 2', category: 'Action' },
+            { id: 'clpokemonemerald', name: 'Pokémon Emerald', category: 'Retro' },
+            { id: 'clpokemonfirered', name: 'Pokémon FireRed', category: 'Retro' },
+            { id: 'clmariokart64', name: 'Mario Kart 64', category: 'Retro' },
+            { id: 'clzeldamajorasmask', name: "Zelda: Majora's Mask", category: 'Retro' },
+            { id: 'clzeldaocarinaoftime', name: 'Zelda: Ocarina of Time', category: 'Retro' }
         ];
 
         // Application State
         let currentFilter = 'all'; // 'all', 'favorites', 'recent'
+        let selectedLetter = 'ALL';
         let searchQuery = '';
         let activeGame = null;
-        let favorites = JSON.parse(localStorage.getItem('bliztennis_favs') || '[]');
-        let recentGames = JSON.parse(localStorage.getItem('bliztennis_recent') || '[]');
+        let activeGameHtmlCode = ''; // Stores the fetched single-file HTML code
+        let htmlCache = {}; // In-memory cache of fetched UGS single-file HTML strings
+        let favorites = JSON.parse(localStorage.getItem('bliztennis_ugs_favs') || '[]');
+        let recentGames = JSON.parse(localStorage.getItem('bliztennis_ugs_recent') || '[]');
 
         // DOM Elements
         const gamesGrid = document.getElementById('gamesGrid');
+        const alphaBar = document.getElementById('alphaBar');
         const searchInput = document.getElementById('searchInput');
         const clearSearchBtn = document.getElementById('clearSearchBtn');
         const emptyState = document.getElementById('emptyState');
@@ -661,43 +470,69 @@
         // Modal Elements
         const gameModal = document.getElementById('gameModal');
         const gameFrame = document.getElementById('gameFrame');
+        const frameLoader = document.getElementById('frameLoader');
+        const loaderStatusText = document.getElementById('loaderStatusText');
         const modalGameTitle = document.getElementById('modalGameTitle');
         const modalFavBtn = document.getElementById('modalFavBtn');
         const iframeContainer = document.getElementById('iframeContainer');
 
         // Initialize App
         function init() {
-            gameCountBadge.textContent = GAMES_DATA.length;
+            gameCountBadge.textContent = UGS_GAMES.length;
             updateFavCount();
+            renderAlphabetBar();
             setupEventListeners();
             renderGames();
             lucide.createIcons();
         }
 
+        // Render UGS Alphabet Quick-Jump Bar
+        function renderAlphabetBar() {
+            const letters = ['ALL', '#', ...'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('')];
+            alphaBar.innerHTML = letters.map(letter => {
+                const isActive = selectedLetter === letter;
+                return `
+                    <button 
+                        onclick="selectLetter('${letter}')" 
+                        class="px-2 py-1 rounded text-xs font-medium transition-colors shrink-0 ${
+                            isActive 
+                            ? 'bg-amber-400 text-zinc-950 font-semibold' 
+                            : 'bg-[#12161d] text-zinc-500 hover:bg-[#191e28] hover:text-zinc-200 border border-[#1d222c]'
+                        }"
+                    >
+                        ${letter}
+                    </button>
+                `;
+            }).join('');
+        }
+
+        function selectLetter(letter) {
+            selectedLetter = letter;
+            renderAlphabetBar();
+            renderGames();
+        }
+
         function setupEventListeners() {
-            // Search input listener
             searchInput.addEventListener('input', (e) => {
                 searchQuery = e.target.value.trim().toLowerCase();
                 clearSearchBtn.classList.toggle('hidden', searchQuery.length === 0);
                 renderGames();
             });
 
-            // Filter buttons listener
             document.querySelectorAll('.filter-btn').forEach(btn => {
                 btn.addEventListener('click', () => {
                     document.querySelectorAll('.filter-btn').forEach(b => {
-                        b.classList.remove('active', 'bg-emerald-500', 'text-slate-950');
-                        b.classList.add('bg-slate-800/80', 'text-slate-300');
+                        b.classList.remove('active', 'bg-amber-400', 'text-zinc-950');
+                        b.classList.add('bg-[#141820]', 'text-zinc-400', 'border', 'border-[#222732]');
                     });
-                    btn.classList.add('active', 'bg-emerald-500', 'text-slate-950');
-                    btn.classList.remove('bg-slate-800/80', 'text-slate-300');
+                    btn.classList.add('active', 'bg-amber-400', 'text-zinc-950');
+                    btn.classList.remove('bg-[#141820]', 'text-zinc-400', 'border', 'border-[#222732]');
                     
                     currentFilter = btn.getAttribute('data-filter');
                     renderGames();
                 });
             });
 
-            // Escape key closes modal
             document.addEventListener('keydown', (e) => {
                 if (e.key === 'Escape' && !gameModal.classList.contains('hidden')) {
                     closeGameModal();
@@ -705,41 +540,199 @@
             });
         }
 
-        // Generate a deterministic color gradient for fallback thumbnails
-        function getFallbackColor(name) {
-            const colors = [
-                '10b981', '06b6d4', '3b82f6', '6366f1', 
-                '8b5cf6', 'ec4899', 'f43f5e', 'f59e0b'
+        // Deterministic gradient palette for fallback cards
+        function getCardTheme(name) {
+            const palettes = [
+                { bg: 'from-emerald-950/80 to-[#12161d]', accent: 'text-emerald-400', border: 'border-emerald-500/20' },
+                { bg: 'from-sky-950/80 to-[#12161d]', accent: 'text-sky-400', border: 'border-sky-500/20' },
+                { bg: 'from-indigo-950/80 to-[#12161d]', accent: 'text-indigo-400', border: 'border-indigo-500/20' },
+                { bg: 'from-rose-950/80 to-[#12161d]', accent: 'text-rose-400', border: 'border-rose-500/20' },
+                { bg: 'from-amber-950/80 to-[#12161d]', accent: 'text-amber-400', border: 'border-amber-500/20' },
+                { bg: 'from-purple-950/80 to-[#12161d]', accent: 'text-purple-400', border: 'border-purple-500/20' }
             ];
             let hash = 0;
             for (let i = 0; i < name.length; i++) {
                 hash = name.charCodeAt(i) + ((hash << 5) - hash);
             }
-            return colors[Math.abs(hash) % colors.length];
+            return palettes[Math.abs(hash) % palettes.length];
+        }
+
+        // Map UGS game IDs to real cover artwork thumbnails
+        function getGameThumbnailUrl(game) {
+            const slugMap = {
+                'clretrobowl': 'retro-bowl',
+                'clsubwaysurfers': 'subway-surfers',
+                'clslope': 'slope',
+                'clslope2': 'slope-2',
+                'clslopeball': 'slope-ball',
+                'clbasketballstars': 'basketball-stars',
+                'clbasketrandom': 'basket-random',
+                'clbasketbros': 'basketbros-io',
+                'clstickmanhook': 'stickman-hook',
+                'clsmashkarts': 'Smash%20Karts',
+                'clcookieclicker': 'cookie-clicker',
+                'clmotox3m': 'moto-X3M',
+                'clmotox3m2': 'moto-X3M-2',
+                'clmotox3mpoolparty': 'moto-X3M-pool',
+                'clmotox3mspookyland': 'moto-X3M-spooky',
+                'clmotox3mwinter': 'moto-X3M-winter',
+                'clbitlife': 'bitlife',
+                'clsuperhot': 'superhot',
+                'cl1v1lol': '1v1lol',
+                'clamongus': 'among-us',
+                'clsnowrider3d': 'Snow%20Rider%203D',
+                'cleaglercraft188': 'Minecraft',
+                'cleaglercraft152': 'Minecraft',
+                'clmadalinstuntcars2': 'madalin-stunt-cars-2',
+                'clmadalinstuntcars3': 'madalin-stunt-cars-3',
+                'cldeepestsword': 'deepest-sword',
+                'clsoccerskills': 'soccer-skills',
+                'clsoccerrandom': 'soccer-random',
+                'clvolleyrandom': 'volley-random',
+                'clslitherio': 'slitherio',
+                'clgeometrydash': 'geodash',
+                'clgeometrydashlite': 'geodashlite',
+                'clgetawayshootout': 'getaway-shootout',
+                'clclusterrush': 'cluster-rush',
+                'cltunnelrush': 'tunnel-rush',
+                'cltinyfishing': 'tiny-fishing',
+                'claquaparkio': 'aquapark-slides',
+                'clgettingoverit': 'getting-over-it',
+                'cldoodlejump': 'doodle-jump',
+                'clbloxorz': 'bloxors',
+                'cltemplerun2': 'temple-run-2',
+                'cldriftboss': 'drift-boss',
+                'cldrifthunters': 'drift-hunters',
+                'cldrivemad': 'drive-mad',
+                'clvex3': 'vex3',
+                'clvex4': 'vex4',
+                'clvex5': 'vex5',
+                'clvex6': 'vex6',
+                'clvex7': 'vex7',
+                'clcrossyroad': 'crossyroad',
+                'cl2048': '2048',
+                'cl2048cupcakes': 'cupcake2048',
+                'clmonkeymart': 'Monkey%20Mart',
+                'clbaldisbasics': 'baldis-basics',
+                'clworldshardestgame': 'worlds-hardest-game',
+                'clworldshardestgame2': 'worlds-hardest-game-2',
+                'clsm64': 'sm64',
+                'clducklife3': 'ducklife3',
+                'clducklife4': 'ducklife4',
+                'clovo': 'ovo',
+                'cljetpackjoyride': 'jetpack-joyride',
+                'clrun': 'run',
+                'clrun2': 'Run%202',
+                'clrun3': 'run%203',
+                'clpaperio2': 'Paper.io%202',
+                'clbackrooms': 'backrooms',
+                'clfnaf1': 'five-nights-at-freddy-1',
+                'clfnaf2': 'five-nights-at-freddy-2',
+                'cltanktrouble2': 'tank-trouble-2',
+                'clrooftopsnipers': 'rooftop-snipers',
+                'clchromedino': 'chrome-dino',
+                'cldeathrun3d': 'death-run-3d',
+                'cl10minutestilldawn': '10-minutes-till-dawn',
+                'clgunspin': 'gun-spin',
+                'cljustfalllol': 'just-fall',
+                'clhappywheels': 'happy-wheels',
+                'clfunnyshooter2': 'funny-shooter-2',
+                'clshellshockers': 'shell-shockers',
+                'clasmallworldcup': 'a-small-world-cup',
+                'clsandboxels': 'sandboxels',
+                'clstickmerge': 'stick-merge',
+                'clfnf': "Friday%20Night%20Funkin'",
+                'cltimeshooter2': 'time-shooter-2',
+                'cltimeshooter3': 'time-shooter-3',
+                'clhextris': 'hextris',
+                'cltetris': 'flashtetris',
+                'clhillclimbracing': 'hill-climb-racing',
+                'clholeio': 'hole.io',
+                'clcuttherope': 'Cut%20The%20Rope',
+                'clidlebreakout': 'idle-breakout',
+                'cltombofthemask': 'tomb-of-the-mask',
+                'clwordle': 'wordle',
+                'cladanceoffireandice': 'a-dance-of-fire-and-ice',
+                'cldoom': 'doom',
+                'clngon': 'n-gon',
+                'clstack': 'stack',
+                'clbadicecream': 'bad-ice-cream',
+                'clbadicecream2': 'bad-ice-cream-2',
+                'clbadicecream3': 'bad-ice-cream-3',
+                'clinfinitecraft': 'infinite-craft',
+                'clearntodie': 'earntodie',
+                'cltubejumpers': 'tube-jumpers',
+                'climpossiblequiz': 'impossiblequiz',
+                'clcheckers': 'checkers',
+                'clbobtherobber2': 'bobtherobber2',
+                'clstickwar': 'stickwar',
+                'clpapasburgeria': 'papasburgeria',
+                'clpapaspizzeria': 'papaspizzaria',
+                'clbtd1': 'Bloons%20Tower%20Defense',
+                'clbtd2': 'Bloons%20Tower%20Defense%202',
+                'clbtd4': 'Bloons%20Tower%20Defense%204',
+                'clbtd5': 'Bloons%20Tower%20Defense%205',
+                'cllearntofly': 'learntofly',
+                'cllearntofly2': 'learntofly2',
+                'cllearntofly3': 'ltf3',
+                'clfruitninja': 'fruit-ninja',
+                'cledgesurf': 'edge-surf',
+                'clsolitaire': 'solitaire',
+                'cldogeminer': 'DogeMiner',
+                'cldogeminer2': 'Dogeminer2',
+                'clminesweeper': 'minesweeper',
+                'clfireboyandwatergirl1': 'fireboywatergirlforesttemple',
+                'clgooglesnake': 'google-snake',
+                'cltownscaper': 'townscaper',
+                'clcoreball': 'core-ball',
+                'cladarkroom': 'adarkroom',
+                'cleggycar': 'eggy-car',
+                'clthereisnogame': 'there-is-no-game',
+                'cllinerider': 'linerider',
+                'clpvz': 'plants%20vs%20zombies%201',
+                'clflappybird': 'flappy-bird',
+                'closu': 'osu!',
+                'clbreakingthebank': 'breakingthebank',
+                'clescapingtheprison': 'escapingtheprison',
+                'clstealingthediamond': 'stealingthediamond',
+                'clfleeingthecomplex': 'fleeingthecomplex'
+            };
+            const slug = slugMap[game.id] || game.name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+            return `https://hfmanor.com/image/${slug}`;
         }
 
         // Render Game Grid
         function renderGames() {
-            let filtered = [...GAMES_DATA];
+            let filtered = [...UGS_GAMES];
 
-            // 1. Apply Category Filter
+            // 1. Category / Tab Filter
             if (currentFilter === 'favorites') {
-                filtered = filtered.filter(g => favorites.includes(g.game_id));
+                filtered = filtered.filter(g => favorites.includes(g.id));
             } else if (currentFilter === 'recent') {
                 filtered = recentGames
-                    .map(id => GAMES_DATA.find(g => g.game_id === id))
+                    .map(id => UGS_GAMES.find(g => g.id === id))
                     .filter(Boolean);
             }
 
-            // 2. Apply Search Query
+            // 2. Alphabet Filter
+            if (selectedLetter !== 'ALL') {
+                if (selectedLetter === '#') {
+                    filtered = filtered.filter(g => /^[0-9]/.test(g.name));
+                } else {
+                    filtered = filtered.filter(g => g.name.toUpperCase().startsWith(selectedLetter));
+                }
+            }
+
+            // 3. Search Query
             if (searchQuery) {
                 filtered = filtered.filter(g => 
                     g.name.toLowerCase().includes(searchQuery) || 
-                    g.game_id.toLowerCase().includes(searchQuery)
+                    g.category.toLowerCase().includes(searchQuery) ||
+                    g.id.toLowerCase().includes(searchQuery)
                 );
             }
 
-            // 3. Apply Sorting
+            // 4. Sorting
             const sortVal = sortSelect.value;
             if (sortVal === 'az') {
                 filtered.sort((a, b) => a.name.localeCompare(b.name));
@@ -747,32 +740,24 @@
                 filtered.sort((a, b) => b.name.localeCompare(a.name));
             }
 
-            // Update Section Title
+            // Update Heading
             const filterNames = {
-                'all': 'All Games',
-                'favorites': 'Your Favorites',
-                'recent': 'Recently Played'
+                'all': selectedLetter === 'ALL' ? 'All Games' : `"${selectedLetter}"`,
+                'favorites': 'Saved',
+                'recent': 'Recent'
             };
-            const titleText = searchQuery ? `Search Results for "${searchInput.value}"` : filterNames[currentFilter];
+            const titleText = searchQuery ? `Search: "${searchInput.value}"` : filterNames[currentFilter];
             gridHeading.innerHTML = `
                 <span>${titleText}</span>
-                <span class="text-xs font-medium px-2.5 py-0.5 rounded-full bg-slate-800 text-slate-300">${filtered.length}</span>
+                <span class="text-xs font-medium px-2 py-0.5 rounded bg-[#151921] text-zinc-400 border border-[#222732]">${filtered.length}</span>
             `;
 
-            // Handle Empty State
             if (filtered.length === 0) {
                 gamesGrid.innerHTML = '';
                 gamesGrid.classList.add('hidden');
                 emptyState.classList.remove('hidden');
                 emptyState.classList.add('flex');
-
-                if (currentFilter === 'favorites' && !searchQuery) {
-                    emptyStateSubtext.textContent = "You haven't added any favorites yet. Click the heart icon on any game card to save it here!";
-                } else if (currentFilter === 'recent' && !searchQuery) {
-                    emptyStateSubtext.textContent = "You haven't played any games yet. Click on any game card to jump right in!";
-                } else {
-                    emptyStateSubtext.textContent = "We couldn't find any games matching your current search or filter.";
-                }
+                emptyStateSubtext.textContent = "No games matched that filter.";
                 return;
             }
 
@@ -780,29 +765,37 @@
             emptyState.classList.remove('flex');
             gamesGrid.classList.remove('hidden');
 
-            // Render Cards HTML
             gamesGrid.innerHTML = filtered.map(game => {
-                const isFav = favorites.includes(game.game_id);
-                const bgHex = getFallbackColor(game.name);
-                const encodedText = encodeURIComponent(game.name);
-                const fallbackUrl = `https://placehold.co/300x300/${bgHex}/ffffff?text=${encodedText}`;
-                const safeId = game.game_id.replace(/'/g, "\\'");
+                const isFav = favorites.includes(game.id);
+                const theme = getCardTheme(game.name);
+                const initials = game.name.replace(/[^a-zA-Z0-9 ]/g, '').split(' ').slice(0, 2).map(w => w[0]).join('').toUpperCase() || 'G';
+                const imgUrl = getGameThumbnailUrl(game);
 
                 return `
-                    <div class="game-card group relative bg-slate-900/90 border border-slate-800 rounded-2xl overflow-hidden flex flex-col cursor-pointer" onclick="launchGame('${safeId}')">
-                        <!-- Thumbnail Container -->
-                        <div class="relative aspect-square w-full bg-slate-800 overflow-hidden">
+                    <div class="game-card group relative bg-[#12161d] border border-[#1f2530] rounded-xl overflow-hidden flex flex-col cursor-pointer" onclick="launchGame('${game.id}')">
+                        <!-- Game Cover Artwork with Styled Fallback -->
+                        <div class="relative aspect-square w-full bg-gradient-to-br ${theme.bg} overflow-hidden border-b border-[#1d222c]">
                             <img 
-                                src="${game.game_image_icon}" 
+                                src="${imgUrl}" 
                                 alt="${game.name}" 
                                 loading="lazy"
-                                onerror="this.onerror=null; this.src='${fallbackUrl}';"
-                                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+                                onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden'); this.nextElementSibling.classList.add('flex');"
+                                class="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-200"
                             >
+                            <!-- Styled Fallback (Shown only if image fails to load) -->
+                            <div class="hidden w-full h-full flex-col items-center justify-center p-4">
+                                <div class="w-11 h-11 rounded-lg bg-[#0d1016]/80 border ${theme.border} flex items-center justify-center mb-2">
+                                    <span class="text-base font-bold tracking-tight ${theme.accent}">${initials}</span>
+                                </div>
+                                <span class="text-[10px] font-medium uppercase tracking-wider px-2 py-0.5 rounded bg-[#0d1016]/70 text-zinc-400">
+                                    ${game.category}
+                                </span>
+                            </div>
+
                             <!-- Hover Play Overlay -->
-                            <div class="absolute inset-0 bg-slate-950/60 opacity-0 group-hover:opacity-100 transition-opacity duration-200 flex items-center justify-center">
-                                <div class="w-12 h-12 rounded-full bg-emerald-500 text-slate-950 flex items-center justify-center shadow-lg transform scale-75 group-hover:scale-100 transition-transform duration-200">
-                                    <svg class="w-6 h-6 ml-0.5 fill-current" viewBox="0 0 24 24">
+                            <div class="absolute inset-0 bg-black/55 opacity-0 group-hover:opacity-100 transition-opacity duration-150 flex items-center justify-center">
+                                <div class="w-10 h-10 rounded-full bg-amber-400 text-zinc-950 flex items-center justify-center shadow-md">
+                                    <svg class="w-4 h-4 ml-0.5 fill-current" viewBox="0 0 24 24">
                                         <polygon points="5 3 19 12 5 21 5 3"></polygon>
                                     </svg>
                                 </div>
@@ -810,19 +803,19 @@
 
                             <!-- Favorite Heart Button -->
                             <button 
-                                onclick="toggleFavorite(event, '${safeId}')" 
-                                class="absolute top-2.5 right-2.5 z-10 p-2 rounded-xl backdrop-blur-md transition-all ${isFav ? 'bg-rose-500 text-white shadow-md' : 'bg-slate-950/60 text-slate-300 hover:bg-slate-900 hover:text-rose-400'}"
-                                title="${isFav ? 'Remove from Favorites' : 'Add to Favorites'}"
+                                onclick="toggleFavorite(event, '${game.id}')" 
+                                class="absolute top-2 right-2 z-10 p-1.5 rounded-lg transition-colors ${isFav ? 'bg-rose-500 text-white' : 'bg-[#0b0d10]/75 text-zinc-400 hover:bg-[#0b0d10] hover:text-rose-400'}"
+                                title="${isFav ? 'Remove saved' : 'Save game'}"
                             >
-                                <svg class="w-4 h-4 ${isFav ? 'fill-current' : ''}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                                <svg class="w-3.5 h-3.5 ${isFav ? 'fill-current' : ''}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
                                     <path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/>
                                 </svg>
                             </button>
                         </div>
 
                         <!-- Card Footer -->
-                        <div class="p-3 flex items-center justify-between gap-2 bg-slate-900">
-                            <h3 class="text-xs sm:text-sm font-semibold text-slate-100 truncate group-hover:text-emerald-400 transition-colors" title="${game.name}">
+                        <div class="px-2.5 py-2 flex items-center justify-between gap-2 bg-[#12161d]">
+                            <h3 class="text-xs sm:text-[13px] font-medium text-zinc-200 truncate group-hover:text-white transition-colors" title="${game.name}">
                                 ${game.name}
                             </h3>
                         </div>
@@ -831,36 +824,83 @@
             }).join('');
         }
 
-        // Launch Game in Theater Modal
-        function launchGame(gameId) {
-            const game = GAMES_DATA.find(g => g.game_id === gameId);
+        /**
+         * Fetch Single-File HTML Code from Ultimate Game Stash Repository
+         * Tries the primary UGS path and fallback UGS-Files path, then caches the HTML string.
+         */
+        async function fetchSingleFileHtml(fileId) {
+            if (htmlCache[fileId]) {
+                return htmlCache[fileId];
+            }
+
+            for (const base of UGS_CDN_BASES) {
+                try {
+                    const response = await fetch(`${base}/${fileId}.html?t=${Date.now()}`);
+                    if (response.ok) {
+                        const text = await response.text();
+                        if (text && text.trim().length > 50) {
+                            htmlCache[fileId] = text;
+                            return text;
+                        }
+                    }
+                } catch (err) {
+                    // Try next UGS mirror path
+                }
+            }
+            throw new Error('Could not retrieve single-file HTML code for ' + fileId);
+        }
+
+        // Launch Game by Fetching & Injecting Single-File HTML Code
+        async function launchGame(gameId) {
+            const game = UGS_GAMES.find(g => g.id === gameId);
             if (!game) return;
 
             activeGame = game;
+            activeGameHtmlCode = '';
             modalGameTitle.textContent = game.name;
-            gameFrame.src = game.game_url;
-
-            // Update modal favorite icon state
             updateModalFavButton();
 
             // Record in Recently Played
             recentGames = recentGames.filter(id => id !== gameId);
             recentGames.unshift(gameId);
             if (recentGames.length > 24) recentGames.pop();
-            localStorage.setItem('bliztennis_recent', JSON.stringify(recentGames));
+            localStorage.setItem('bliztennis_ugs_recent', JSON.stringify(recentGames));
 
-            // Show Modal
+            // Show Modal & Loader
+            frameLoader.classList.remove('hidden');
+            loaderStatusText.textContent = `Loading ${game.name}...`;
+            gameFrame.removeAttribute('src');
+            gameFrame.srcdoc = '';
             gameModal.classList.remove('hidden');
             gameModal.classList.add('flex');
             document.body.style.overflow = 'hidden';
+
+            try {
+                const htmlCode = await fetchSingleFileHtml(game.id);
+                // Ensure user didn't close modal while fetching
+                if (!activeGame || activeGame.id !== game.id) return;
+
+                activeGameHtmlCode = htmlCode;
+                loaderStatusText.textContent = 'Starting game...';
+                
+                // Inject the raw single-file HTML directly into the iframe via srcdoc
+                gameFrame.srcdoc = htmlCode;
+                setTimeout(() => {
+                    frameLoader.classList.add('hidden');
+                }, 350);
+            } catch (error) {
+                loaderStatusText.textContent = 'Failed to load game.';
+                showToast('Could not load game');
+            }
         }
 
         // Close Theater Modal
         function closeGameModal() {
             gameModal.classList.add('hidden');
             gameModal.classList.remove('flex');
-            gameFrame.src = 'about:blank';
+            gameFrame.srcdoc = '';
             activeGame = null;
+            activeGameHtmlCode = '';
             document.body.style.overflow = '';
 
             if (document.fullscreenElement) {
@@ -871,18 +911,21 @@
             }
         }
 
-        // Reload current iframe
+        // Re-inject HTML code to reload game
         function reloadGameFrame() {
             if (!activeGame) return;
-            const currentSrc = activeGame.game_url;
-            gameFrame.src = 'about:blank';
-            setTimeout(() => {
-                gameFrame.src = currentSrc;
-            }, 100);
-            showToast('Reloading game...');
+            if (activeGameHtmlCode) {
+                gameFrame.srcdoc = '';
+                setTimeout(() => {
+                    gameFrame.srcdoc = activeGameHtmlCode;
+                }, 60);
+                showToast('Reloaded');
+            } else {
+                launchGame(activeGame.id);
+            }
         }
 
-        // Toggle Fullscreen on Iframe Container
+        // Toggle Fullscreen
         function toggleFullscreen() {
             if (!document.fullscreenElement) {
                 iframeContainer.requestFullscreen().catch(() => {
@@ -893,24 +936,38 @@
             }
         }
 
-        // Open game in a clean about:blank tab
+        // Authentic UGS `about:blank` document.write() injection (No URL used)
         function openCloakedTab() {
-            if (!activeGame) return;
-            const win = window.open('about:blank', '_blank');
-            if (!win) {
-                showToast('Pop-up blocked! Please allow pop-ups for New Tab mode.');
+            if (!activeGame || !activeGameHtmlCode) {
+                showToast('Wait for the game code to finish loading first.');
                 return;
             }
-            win.document.title = 'Classes';
-            win.document.body.style.margin = '0';
-            win.document.body.style.backgroundColor = '#000';
-            const iframe = win.document.createElement('iframe');
-            iframe.style.width = '100vw';
-            iframe.style.height = '100vh';
-            iframe.style.border = 'none';
-            iframe.src = activeGame.game_url;
-            iframe.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen';
-            win.document.body.appendChild(iframe);
+            const newWin = window.open('about:blank', '_blank');
+            if (!newWin) {
+                showToast('Pop-up blocked! Please allow pop-ups for about:blank injection.');
+                return;
+            }
+            newWin.document.open();
+            newWin.document.write(activeGameHtmlCode);
+            newWin.document.close();
+        }
+
+        // Download Standalone Offline HTML File (Core Ultimate Game Stash feature)
+        function downloadGameHtml() {
+            if (!activeGame || !activeGameHtmlCode) {
+                showToast('Wait for the game code to finish loading first.');
+                return;
+            }
+            const blob = new Blob([activeGameHtmlCode], { type: 'text/html;charset=utf-8' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `${activeGame.id}.html`;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+            showToast(`Saved ${activeGame.id}.html`);
         }
 
         // Toggle Favorite Status
@@ -918,17 +975,17 @@
             if (event) event.stopPropagation();
             
             const idx = favorites.indexOf(gameId);
-            const game = GAMES_DATA.find(g => g.game_id === gameId);
+            const game = UGS_GAMES.find(g => g.id === gameId);
             
             if (idx === -1) {
                 favorites.push(gameId);
-                showToast(`Added ${game ? game.name : 'game'} to Favorites`);
+                showToast(`Saved ${game ? game.name : 'game'}`);
             } else {
                 favorites.splice(idx, 1);
-                showToast(`Removed ${game ? game.name : 'game'} from Favorites`);
+                showToast(`Removed ${game ? game.name : 'game'}`);
             }
 
-            localStorage.setItem('bliztennis_favs', JSON.stringify(favorites));
+            localStorage.setItem('bliztennis_ugs_favs', JSON.stringify(favorites));
             updateFavCount();
             updateModalFavButton();
             renderGames();
@@ -936,7 +993,7 @@
 
         function toggleCurrentGameFavorite() {
             if (!activeGame) return;
-            toggleFavorite(null, activeGame.game_id);
+            toggleFavorite(null, activeGame.id);
         }
 
         function updateFavCount() {
@@ -945,24 +1002,21 @@
 
         function updateModalFavButton() {
             if (!activeGame) return;
-            const isFav = favorites.includes(activeGame.game_id);
+            const isFav = favorites.includes(activeGame.id);
             if (isFav) {
-                modalFavBtn.classList.add('text-rose-500', 'bg-rose-500/15');
-                modalFavBtn.classList.remove('text-slate-300', 'bg-slate-800');
+                modalFavBtn.classList.add('text-rose-400', 'bg-rose-500/15');
+                modalFavBtn.classList.remove('text-zinc-300', 'bg-[#181d27]');
             } else {
-                modalFavBtn.classList.remove('text-rose-500', 'bg-rose-500/15');
-                modalFavBtn.classList.add('text-slate-300', 'bg-slate-800');
+                modalFavBtn.classList.remove('text-rose-400', 'bg-rose-500/15');
+                modalFavBtn.classList.add('text-zinc-300', 'bg-[#181d27]');
             }
         }
 
-        // Play Random Game
         function playRandomGame() {
-            const randomIndex = Math.floor(Math.random() * GAMES_DATA.length);
-            const randomGame = GAMES_DATA[randomIndex];
-            launchGame(randomGame.game_id);
+            const randomIndex = Math.floor(Math.random() * UGS_GAMES.length);
+            launchGame(UGS_GAMES[randomIndex].id);
         }
 
-        // Clear Search
         function clearSearch() {
             searchInput.value = '';
             searchQuery = '';
@@ -970,18 +1024,19 @@
             renderGames();
         }
 
-        // Reset All Filters
         function resetFilters(e) {
             if (e) e.preventDefault();
             clearSearch();
             currentFilter = 'all';
+            selectedLetter = 'ALL';
             sortSelect.value = 'default';
+            renderAlphabetBar();
             document.querySelectorAll('.filter-btn').forEach(b => {
-                b.classList.remove('active', 'bg-emerald-500', 'text-slate-950');
-                b.classList.add('bg-slate-800/80', 'text-slate-300');
+                b.classList.remove('active', 'bg-amber-400', 'text-zinc-950');
+                b.classList.add('bg-[#141820]', 'text-zinc-400', 'border', 'border-[#222732]');
                 if (b.getAttribute('data-filter') === 'all') {
-                    b.classList.add('active', 'bg-emerald-500', 'text-slate-950');
-                    b.classList.remove('bg-slate-800/80', 'text-slate-300');
+                    b.classList.add('active', 'bg-amber-400', 'text-zinc-950');
+                    b.classList.remove('bg-[#141820]', 'text-zinc-400', 'border', 'border-[#222732]');
                 }
             });
             renderGames();
@@ -991,7 +1046,6 @@
             window.scrollTo({ top: 0, behavior: 'smooth' });
         }
 
-        // Non-blocking Toast Message
         let toastTimeout;
         function showToast(msg) {
             const toast = document.getElementById('toastNotification');
@@ -1005,7 +1059,6 @@
             }, 2500);
         }
 
-        // Boot application
         window.addEventListener('DOMContentLoaded', init);
     </script>
 </body>

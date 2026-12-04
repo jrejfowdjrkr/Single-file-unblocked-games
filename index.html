@@ -3,23 +3,6 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Bliztennisnotbritish - Unblocked Arcade Hub</title>
-    <!-- Tailwind CSS -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Google Fonts: Inter -->
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-    <!-- Lucide Icons -->
-    <script src="https://unpkg.com/lucide@latest"></script>
-    <style>
-        body {
-            font-family: 'Inter', sans-serif;
-            background-color: #090d16;
-            color: #f8fafc;
-            overflow-x: hidden;
-        }
-        /* Custom scrollbar for sleek dark theme */
-        ::-webkit-scrollbar {
-            width: 8px;
     <title>Bliztennisnotbritish</title>
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
@@ -85,8 +68,12 @@
                             <h1 class="text-lg sm:text-xl font-bold tracking-tight text-white">
                                 Bliztennisnotbritish
                             </h1>
-                            <span class="text-xs text-zinc-500 font-medium">
+                            <span class="text-xs text-zinc-500 font-medium flex items-center gap-1.5">
                                 <span id="gameCountBadge">0</span> games
+                                <span id="repoSyncIndicator" class="inline-flex items-center gap-1 text-[11px] text-amber-400/90">
+                                    <span class="w-1.5 h-1.5 rounded-full bg-amber-400 animate-pulse"></span>
+                                    <span>Syncing UGS...</span>
+                                </span>
                             </span>
                         </div>
                     </a>
@@ -104,7 +91,7 @@
                         <input 
                             type="text" 
                             id="searchInput" 
-                            placeholder="Search games..." 
+                            placeholder="Search all UGS games..." 
                             class="w-full pl-9 pr-8 py-2 bg-[#13171e] border border-[#242a35] rounded-lg text-sm text-zinc-100 placeholder-zinc-500 focus:outline-none focus:border-amber-400/70 transition-colors"
                         >
                         <button id="clearSearchBtn" onclick="clearSearch()" class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 text-zinc-500 hover:text-zinc-200">
@@ -137,6 +124,14 @@
                 </div>
 
                 <div class="flex items-center gap-2 text-xs text-zinc-500 shrink-0">
+                    <label class="inline-flex items-center gap-1.5 cursor-pointer select-none px-2.5 py-1 rounded-md bg-[#13171e] border border-[#242a35] text-zinc-300" title="Open games directly in a new about:blank tab (Official UGS mode)">
+                        <input type="checkbox" id="directBlankToggle" class="accent-amber-400 rounded">
+                        <span>Direct about:blank</span>
+                    </label>
+                    <button onclick="syncUgsCatalog(true)" class="px-2.5 py-1 rounded-md bg-[#13171e] hover:bg-[#1b202a] border border-[#242a35] text-zinc-300 text-xs transition-colors flex items-center gap-1" title="Refresh Ultimate Game Stash catalog">
+                        <i data-lucide="refresh-cw" class="w-3 h-3"></i>
+                        <span>Sync UGS</span>
+                    </button>
                     <select id="sortSelect" onchange="renderGames()" class="bg-[#13171e] border border-[#242a35] text-zinc-300 rounded-md px-2.5 py-1 text-xs focus:outline-none focus:border-amber-400/70">
                         <option value="default">Default order</option>
                         <option value="az">A → Z</option>
@@ -161,11 +156,22 @@
                 <span>All Games</span>
                 <span id="visibleCount" class="text-xs font-medium px-2 py-0.5 rounded bg-[#151921] text-zinc-400 border border-[#222732]">0</span>
             </h2>
+            <a href="https://docs.google.com/document/u/0/d/1_FmH3BlSBQI7FGgAQL59-ZPe8eCxs35wel6JUyVaG8Q/mobilebasic" target="_blank" rel="noopener" class="text-xs text-zinc-500 hover:text-amber-400 transition-colors flex items-center gap-1">
+                <span>Official UGS Doc</span>
+                <i data-lucide="external-link" class="w-3 h-3"></i>
+            </a>
         </div>
 
         <!-- Games Grid -->
         <div id="gamesGrid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6 gap-3.5 sm:gap-4">
             <!-- Game cards injected via JavaScript -->
+        </div>
+
+        <!-- Load More Button for huge catalogs -->
+        <div id="loadMoreWrapper" class="hidden justify-center mt-8">
+            <button onclick="loadMoreGames()" class="px-5 py-2.5 rounded-lg bg-[#161a22] hover:bg-[#1e232e] text-zinc-200 border border-[#2a313d] text-xs font-semibold transition-colors">
+                Load more games (<span id="remainingCount">0</span> remaining)
+            </button>
         </div>
 
         <!-- Empty State -->
@@ -188,7 +194,7 @@
     <footer class="border-t border-[#181c23] bg-[#090b0e] py-5 mt-12">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-zinc-500">
             <div>
-                <span class="font-medium text-zinc-400">Bliztennisnotbritish</span>
+                <span class="font-medium text-zinc-400">Bliztennisnotbritish</span> · Ultimate Game Stash (`ugs-singlefile`)
             </div>
             <div>
                 <button onclick="scrollToTop()" class="hover:text-zinc-200 transition-colors flex items-center gap-1">
@@ -213,7 +219,7 @@
             </div>
 
             <div class="flex items-center gap-1.5 shrink-0">
-                <button onclick="downloadGameHtml()" class="hidden md:flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#181d27] hover:bg-[#222936] text-zinc-300 text-xs font-medium transition-colors" title="Download HTML">
+                <button onclick="downloadGameHtml()" class="hidden md:flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#181d27] hover:bg-[#222936] text-zinc-300 text-xs font-medium transition-colors" title="Download standalone offline HTML">
                     <i data-lucide="download" class="w-3.5 h-3.5"></i>
                     <span>Download</span>
                 </button>
@@ -223,7 +229,7 @@
                 <button onclick="reloadGameFrame()" class="p-2 rounded-lg bg-[#181d27] hover:bg-[#222936] text-zinc-300 transition-colors" title="Reload">
                     <i data-lucide="rotate-cw" class="w-4 h-4"></i>
                 </button>
-                <button onclick="openCloakedTab()" class="hidden sm:flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#181d27] hover:bg-[#222936] text-zinc-300 text-xs font-medium transition-colors" title="Open in about:blank">
+                <button onclick="openCloakedTab()" class="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-300 border border-emerald-500/30 text-xs font-medium transition-colors" title="Open in about:blank tab (fixes black screen if an iframe blocks WebGL)">
                     <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
                     <span>about:blank</span>
                 </button>
@@ -239,14 +245,15 @@
 
         <!-- Iframe Wrapper -->
         <div id="iframeContainer" class="relative flex-1 w-full bg-black flex items-center justify-center overflow-hidden">
-            <div id="frameLoader" class="absolute inset-0 z-20 bg-[#090b0e] flex flex-col items-center justify-center">
-                <div class="w-8 h-8 border-2 border-zinc-700 border-t-amber-400 rounded-full animate-spin mb-2.5"></div>
+            <div id="frameLoader" class="absolute inset-0 z-20 bg-[#090b0e] flex flex-col items-center justify-center gap-3">
+                <div class="w-8 h-8 border-2 border-zinc-700 border-t-amber-400 rounded-full animate-spin"></div>
                 <p id="loaderStatusText" class="text-xs text-zinc-400">Loading...</p>
             </div>
             <iframe 
                 id="gameFrame" 
-                class="relative z-10 w-full h-full border-0" 
-                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen" 
+                src="about:blank"
+                class="relative z-10 w-full h-full border-0 bg-black" 
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen; gamepad; pointer-lock" 
                 allowfullscreen>
             </iframe>
         </div>
@@ -262,18 +269,31 @@
 
     <script>
         /**
-         * ULTIMATE GAME STASH (UGS) SINGLE-FILE REPOSITORY ENGINE
-         * Instead of loading blocked external website URLs, this engine fetches the raw
-         * standalone HTML file code from the Ultimate Game Stash (`ugs-singlefile`)
-         * repository and injects it directly into the sandbox/about:blank document.
+         * ULTIMATE GAME STASH (UGS) ENGINE
+         * Matches the exact mechanism from the UGS Doc (1_FmH3BlSBQI7FGgAQL59-ZPe8eCxs35wel6JUyVaG8Q):
+         * 1. Fetches raw single-file HTML from `UGS-Files/<id>.html` (and root `<id>.html` fallback)
+         *    on `cdn.jsdelivr.net/gh/bubbls/ugs-singlefile@main` and `genizy/ugs-singlefile@main`.
+         * 2. Writes the HTML directly into an `about:blank` document (`doc.open(); doc.write(html); doc.close();`)
+         *    instead of `srcdoc` so Unity WebGL, WASM, IndexedDB, and localStorage run with a valid origin
+         *    and never render a black screen.
          */
         const UGS_CDN_BASES = [
+            'https://cdn.jsdelivr.net/gh/bubbls/ugs-singlefile@main/UGS-Files',
+            'https://cdn.jsdelivr.net/gh/genizy/ugs-singlefile@main/UGS-Files',
             'https://cdn.jsdelivr.net/gh/bubbls/ugs-singlefile@main',
-            'https://cdn.jsdelivr.net/gh/bubbls/ugs-singlefile@main/UGS-Files'
+            'https://cdn.jsdelivr.net/gh/genizy/ugs-singlefile@main',
+            'https://raw.githubusercontent.com/bubbls/ugs-singlefile/main/UGS-Files',
+            'https://raw.githubusercontent.com/bubbls/ugs-singlefile/main'
         ];
 
-        // Curated & Complete Ultimate Game Stash Single-File Catalog (file_id maps to `cl<id>.html`)
-        const UGS_GAMES = [
+        const UGS_MANIFEST_ENDPOINTS = [
+            'https://data.jsdelivr.com/v1/package/gh/bubbls/ugs-singlefile@main/flat',
+            'https://data.jsdelivr.com/v1/package/gh/genizy/ugs-singlefile@main/flat',
+            'https://api.github.com/repos/bubbls/ugs-singlefile/git/trees/main?recursive=1'
+        ];
+
+        // Curated Metadata & Instant Boot Catalog
+        const CURATED_UGS_GAMES = [
             { id: 'clretrobowl', name: 'Retro Bowl', category: 'Sports' },
             { id: 'clretrobowlcollege', name: 'Retro Bowl College', category: 'Sports' },
             { id: 'clsubwaysurfers', name: 'Subway Surfers', category: 'Runner' },
@@ -445,13 +465,17 @@
             { id: 'clzeldaocarinaoftime', name: 'Zelda: Ocarina of Time', category: 'Retro' }
         ];
 
+        let UGS_GAMES = [...CURATED_UGS_GAMES];
+        const PAGE_SIZE = 120;
+        let visibleLimit = PAGE_SIZE;
+
         // Application State
-        let currentFilter = 'all'; // 'all', 'favorites', 'recent'
+        let currentFilter = 'all';
         let selectedLetter = 'ALL';
         let searchQuery = '';
         let activeGame = null;
-        let activeGameHtmlCode = ''; // Stores the fetched single-file HTML code
-        let htmlCache = {}; // In-memory cache of fetched UGS single-file HTML strings
+        let activeGameHtmlCode = '';
+        const htmlCache = {};
         let favorites = JSON.parse(localStorage.getItem('bliztennis_ugs_favs') || '[]');
         let recentGames = JSON.parse(localStorage.getItem('bliztennis_ugs_recent') || '[]');
 
@@ -464,8 +488,12 @@
         const emptyStateSubtext = document.getElementById('emptyStateSubtext');
         const gridHeading = document.getElementById('gridHeading');
         const gameCountBadge = document.getElementById('gameCountBadge');
+        const repoSyncIndicator = document.getElementById('repoSyncIndicator');
         const favCountBadge = document.getElementById('favCount');
         const sortSelect = document.getElementById('sortSelect');
+        const loadMoreWrapper = document.getElementById('loadMoreWrapper');
+        const remainingCount = document.getElementById('remainingCount');
+        const directBlankToggle = document.getElementById('directBlankToggle');
 
         // Modal Elements
         const gameModal = document.getElementById('gameModal');
@@ -476,7 +504,154 @@
         const modalFavBtn = document.getElementById('modalFavBtn');
         const iframeContainer = document.getElementById('iframeContainer');
 
-        // Initialize App
+        function formatUgsTitle(fileId) {
+            let clean = fileId.replace(/^cl[-_]?/i, '');
+            clean = clean.replace(/[-_]+/g, ' ');
+            if (!clean.includes(' ')) {
+                clean = clean
+                    .replace(/([a-z])([A-Z])/g, '$1 $2')
+                    .replace(/([a-zA-Z])([0-9]+)/g, '$1 $2')
+                    .replace(/([0-9]+)([a-zA-Z])/g, '$1 $2');
+            }
+            return clean
+                .trim()
+                .split(/\s+/)
+                .map(w => w.charAt(0).toUpperCase() + w.slice(1))
+                .join(' ') || fileId;
+        }
+
+        function inferUgsCategory(id, name) {
+            const s = (id + ' ' + name).toLowerCase();
+            if (/soccer|basket|football|baseball|tennis|golf|hockey|volley|boxing|bowl|sport/.test(s)) return 'Sports';
+            if (/car|drift|moto|race|racing|drive|kart|truck|bike|speed/.test(s)) return 'Racing';
+            if (/shoot|gun|sniper|doom|halo|cod|war|tank|battle|strike|1v1/.test(s)) return 'Shooter';
+            if (/fnaf|horror|freddy|backrooms|baldi|granny|zombie|scary/.test(s)) return 'Horror';
+            if (/puzzle|2048|tetris|chess|checkers|wordle|minesweeper|bloxorz|quiz|escape/.test(s)) return 'Puzzle';
+            if (/mario|zelda|pokemon|sonic|kirby|gba|nes|snes|n64|retro/.test(s)) return 'Retro';
+            if (/clicker|idle|miner|tycoon|cookie|fishing/.test(s)) return 'Clicker';
+            if (/run|subway|temple|dino|jetpack|surf/.test(s)) return 'Runner';
+            if (/vex|ovo|platform|jump|celeste/.test(s)) return 'Platformer';
+            if (/papa|sim|bitlife|mart|craft|sandbox|town/.test(s)) return 'Simulation';
+            return 'UGS Archive';
+        }
+
+        // Parse official UGS `games.js` if reachable so IDs and titles match the UGS Google Doc 1:1
+        async function tryLoadOfficialUgsGamesJs() {
+            const urls = [
+                'https://cdn.jsdelivr.net/gh/bubbls/ugs-singlefile@main/games.js',
+                'https://cdn.jsdelivr.net/gh/genizy/ugs-singlefile@main/games.js'
+            ];
+            for (const url of urls) {
+                try {
+                    const res = await fetch(url);
+                    if (!res.ok) continue;
+                    const code = await res.text();
+                    // Extract `cl...` IDs referenced in games.js
+                    const matches = code.match(/['"`](cl[a-zA-Z0-9_-]+)['"`]/g);
+                    if (matches && matches.length > 50) {
+                        const ids = new Set();
+                        for (const m of matches) {
+                            const clean = m.slice(1, -1);
+                            if (!/^clSINGLEFILE$/i.test(clean)) {
+                                ids.add(clean);
+                            }
+                        }
+                        if (ids.size > 50) return Array.from(ids);
+                    }
+                } catch (_) {}
+            }
+            return null;
+        }
+
+        async function syncUgsCatalog(forceRefresh = false) {
+            const CACHE_KEY = 'bliztennis_ugs_full_manifest_v2';
+            const CACHE_TTL = 1000 * 60 * 60 * 12;
+
+            if (!forceRefresh) {
+                try {
+                    const cached = JSON.parse(localStorage.getItem(CACHE_KEY) || 'null');
+                    if (cached && Array.isArray(cached.ids) && cached.ids.length > 0 && (Date.now() - cached.ts < CACHE_TTL)) {
+                        mergeDiscoveredUgsIds(cached.ids);
+                        repoSyncIndicator.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span><span>UGS Synced</span>`;
+                        return;
+                    }
+                } catch (_) {}
+            }
+
+            repoSyncIndicator.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-amber-400 animate-pulse"></span><span>Syncing UGS...</span>`;
+
+            const discoveredIds = new Set();
+
+            // 1. Try official UGS games.js first
+            const gamesJsIds = await tryLoadOfficialUgsGamesJs();
+            if (gamesJsIds) {
+                gamesJsIds.forEach(id => discoveredIds.add(id));
+            }
+
+            // 2. Also query repository manifests to catch any new files in UGS-Files/
+            for (const endpoint of UGS_MANIFEST_ENDPOINTS) {
+                try {
+                    const res = await fetch(endpoint);
+                    if (!res.ok) continue;
+                    const data = await res.json();
+
+                    if (Array.isArray(data.files)) {
+                        for (const f of data.files) {
+                            const name = (f.name || '').split('/').pop();
+                            if (/^cl.+\.html$/i.test(name) && !/^clSINGLEFILE\.html$/i.test(name)) {
+                                discoveredIds.add(name.replace(/\.html$/i, ''));
+                            }
+                        }
+                    }
+                    if (Array.isArray(data.tree)) {
+                        for (const item of data.tree) {
+                            const name = (item.path || '').split('/').pop();
+                            if (/^cl.+\.html$/i.test(name) && !/^clSINGLEFILE\.html$/i.test(name)) {
+                                discoveredIds.add(name.replace(/\.html$/i, ''));
+                            }
+                        }
+                    }
+
+                    if (discoveredIds.size > 100) break;
+                } catch (_) {}
+            }
+
+            if (discoveredIds.size > 0) {
+                const idsArray = Array.from(discoveredIds);
+                try {
+                    localStorage.setItem(CACHE_KEY, JSON.stringify({ ts: Date.now(), ids: idsArray }));
+                } catch (_) {}
+                mergeDiscoveredUgsIds(idsArray);
+                repoSyncIndicator.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span><span>UGS Synced</span>`;
+                if (forceRefresh) {
+                    showToast(`Synced ${UGS_GAMES.length} Ultimate Game Stash games`);
+                }
+            } else {
+                repoSyncIndicator.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-zinc-500"></span><span>UGS Offline List</span>`;
+            }
+        }
+
+        function mergeDiscoveredUgsIds(idsArray) {
+            const gameMap = new Map();
+            for (const g of CURATED_UGS_GAMES) {
+                gameMap.set(g.id.toLowerCase(), g);
+            }
+            for (const rawId of idsArray) {
+                const key = rawId.toLowerCase();
+                if (!gameMap.has(key)) {
+                    const title = formatUgsTitle(rawId);
+                    gameMap.set(key, {
+                        id: rawId,
+                        name: title,
+                        category: inferUgsCategory(rawId, title)
+                    });
+                }
+            }
+            UGS_GAMES = Array.from(gameMap.values());
+            gameCountBadge.textContent = UGS_GAMES.length;
+            renderGames();
+        }
+
         function init() {
             gameCountBadge.textContent = UGS_GAMES.length;
             updateFavCount();
@@ -484,9 +659,9 @@
             setupEventListeners();
             renderGames();
             lucide.createIcons();
+            syncUgsCatalog(false);
         }
 
-        // Render UGS Alphabet Quick-Jump Bar
         function renderAlphabetBar() {
             const letters = ['ALL', '#', ...'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('')];
             alphaBar.innerHTML = letters.map(letter => {
@@ -508,6 +683,7 @@
 
         function selectLetter(letter) {
             selectedLetter = letter;
+            visibleLimit = PAGE_SIZE;
             renderAlphabetBar();
             renderGames();
         }
@@ -515,6 +691,7 @@
         function setupEventListeners() {
             searchInput.addEventListener('input', (e) => {
                 searchQuery = e.target.value.trim().toLowerCase();
+                visibleLimit = PAGE_SIZE;
                 clearSearchBtn.classList.toggle('hidden', searchQuery.length === 0);
                 renderGames();
             });
@@ -529,6 +706,7 @@
                     btn.classList.remove('bg-[#141820]', 'text-zinc-400', 'border', 'border-[#222732]');
                     
                     currentFilter = btn.getAttribute('data-filter');
+                    visibleLimit = PAGE_SIZE;
                     renderGames();
                 });
             });
@@ -540,7 +718,6 @@
             });
         }
 
-        // Deterministic gradient palette for fallback cards
         function getCardTheme(name) {
             const palettes = [
                 { bg: 'from-emerald-950/80 to-[#12161d]', accent: 'text-emerald-400', border: 'border-emerald-500/20' },
@@ -557,7 +734,6 @@
             return palettes[Math.abs(hash) % palettes.length];
         }
 
-        // Map UGS game IDs to real cover artwork thumbnails
         function getGameThumbnailUrl(game) {
             const slugMap = {
                 'clretrobowl': 'retro-bowl',
@@ -623,7 +799,7 @@
                 'cljetpackjoyride': 'jetpack-joyride',
                 'clrun': 'run',
                 'clrun2': 'Run%202',
-                'clrun3': 'run%203',
+                'clrun3': 'Run%203',
                 'clpaperio2': 'Paper.io%202',
                 'clbackrooms': 'backrooms',
                 'clfnaf1': 'five-nights-at-freddy-1',
@@ -697,15 +873,18 @@
                 'clstealingthediamond': 'stealingthediamond',
                 'clfleeingthecomplex': 'fleeingthecomplex'
             };
-            const slug = slugMap[game.id] || game.name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+            const slug = slugMap[game.id.toLowerCase()] || game.name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
             return `https://hfmanor.com/image/${slug}`;
         }
 
-        // Render Game Grid
+        function loadMoreGames() {
+            visibleLimit += PAGE_SIZE;
+            renderGames();
+        }
+
         function renderGames() {
             let filtered = [...UGS_GAMES];
 
-            // 1. Category / Tab Filter
             if (currentFilter === 'favorites') {
                 filtered = filtered.filter(g => favorites.includes(g.id));
             } else if (currentFilter === 'recent') {
@@ -714,7 +893,6 @@
                     .filter(Boolean);
             }
 
-            // 2. Alphabet Filter
             if (selectedLetter !== 'ALL') {
                 if (selectedLetter === '#') {
                     filtered = filtered.filter(g => /^[0-9]/.test(g.name));
@@ -723,7 +901,6 @@
                 }
             }
 
-            // 3. Search Query
             if (searchQuery) {
                 filtered = filtered.filter(g => 
                     g.name.toLowerCase().includes(searchQuery) || 
@@ -732,7 +909,6 @@
                 );
             }
 
-            // 4. Sorting
             const sortVal = sortSelect.value;
             if (sortVal === 'az') {
                 filtered.sort((a, b) => a.name.localeCompare(b.name));
@@ -740,7 +916,6 @@
                 filtered.sort((a, b) => b.name.localeCompare(a.name));
             }
 
-            // Update Heading
             const filterNames = {
                 'all': selectedLetter === 'ALL' ? 'All Games' : `"${selectedLetter}"`,
                 'favorites': 'Saved',
@@ -755,6 +930,8 @@
             if (filtered.length === 0) {
                 gamesGrid.innerHTML = '';
                 gamesGrid.classList.add('hidden');
+                loadMoreWrapper.classList.add('hidden');
+                loadMoreWrapper.classList.remove('flex');
                 emptyState.classList.remove('hidden');
                 emptyState.classList.add('flex');
                 emptyStateSubtext.textContent = "No games matched that filter.";
@@ -765,7 +942,18 @@
             emptyState.classList.remove('flex');
             gamesGrid.classList.remove('hidden');
 
-            gamesGrid.innerHTML = filtered.map(game => {
+            const slice = filtered.slice(0, visibleLimit);
+            const remaining = filtered.length - slice.length;
+            if (remaining > 0) {
+                remainingCount.textContent = remaining;
+                loadMoreWrapper.classList.remove('hidden');
+                loadMoreWrapper.classList.add('flex');
+            } else {
+                loadMoreWrapper.classList.add('hidden');
+                loadMoreWrapper.classList.remove('flex');
+            }
+
+            gamesGrid.innerHTML = slice.map(game => {
                 const isFav = favorites.includes(game.id);
                 const theme = getCardTheme(game.name);
                 const initials = game.name.replace(/[^a-zA-Z0-9 ]/g, '').split(' ').slice(0, 2).map(w => w[0]).join('').toUpperCase() || 'G';
@@ -773,7 +961,6 @@
 
                 return `
                     <div class="game-card group relative bg-[#12161d] border border-[#1f2530] rounded-xl overflow-hidden flex flex-col cursor-pointer" onclick="launchGame('${game.id}')">
-                        <!-- Game Cover Artwork with Styled Fallback -->
                         <div class="relative aspect-square w-full bg-gradient-to-br ${theme.bg} overflow-hidden border-b border-[#1d222c]">
                             <img 
                                 src="${imgUrl}" 
@@ -782,7 +969,6 @@
                                 onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden'); this.nextElementSibling.classList.add('flex');"
                                 class="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-200"
                             >
-                            <!-- Styled Fallback (Shown only if image fails to load) -->
                             <div class="hidden w-full h-full flex-col items-center justify-center p-4">
                                 <div class="w-11 h-11 rounded-lg bg-[#0d1016]/80 border ${theme.border} flex items-center justify-center mb-2">
                                     <span class="text-base font-bold tracking-tight ${theme.accent}">${initials}</span>
@@ -792,7 +978,6 @@
                                 </span>
                             </div>
 
-                            <!-- Hover Play Overlay -->
                             <div class="absolute inset-0 bg-black/55 opacity-0 group-hover:opacity-100 transition-opacity duration-150 flex items-center justify-center">
                                 <div class="w-10 h-10 rounded-full bg-amber-400 text-zinc-950 flex items-center justify-center shadow-md">
                                     <svg class="w-4 h-4 ml-0.5 fill-current" viewBox="0 0 24 24">
@@ -801,7 +986,6 @@
                                 </div>
                             </div>
 
-                            <!-- Favorite Heart Button -->
                             <button 
                                 onclick="toggleFavorite(event, '${game.id}')" 
                                 class="absolute top-2 right-2 z-10 p-1.5 rounded-lg transition-colors ${isFav ? 'bg-rose-500 text-white' : 'bg-[#0b0d10]/75 text-zinc-400 hover:bg-[#0b0d10] hover:text-rose-400'}"
@@ -813,7 +997,6 @@
                             </button>
                         </div>
 
-                        <!-- Card Footer -->
                         <div class="px-2.5 py-2 flex items-center justify-between gap-2 bg-[#12161d]">
                             <h3 class="text-xs sm:text-[13px] font-medium text-zinc-200 truncate group-hover:text-white transition-colors" title="${game.name}">
                                 ${game.name}
@@ -824,41 +1007,60 @@
             }).join('');
         }
 
-        /**
-         * Fetch Single-File HTML Code from Ultimate Game Stash Repository
-         * Tries the primary UGS path and fallback UGS-Files path, then caches the HTML string.
-         */
         async function fetchSingleFileHtml(fileId) {
             if (htmlCache[fileId]) {
                 return htmlCache[fileId];
             }
 
-            for (const base of UGS_CDN_BASES) {
-                try {
-                    const response = await fetch(`${base}/${fileId}.html?t=${Date.now()}`);
-                    if (response.ok) {
-                        const text = await response.text();
-                        if (text && text.trim().length > 50) {
-                            htmlCache[fileId] = text;
-                            return text;
+            // Try exact ID and lowercase ID across UGS-Files and root mirrors
+            const candidates = Array.from(new Set([fileId, fileId.toLowerCase()]));
+
+            for (const candidate of candidates) {
+                for (const base of UGS_CDN_BASES) {
+                    try {
+                        const response = await fetch(`${base}/${candidate}.html?t=${Date.now()}`);
+                        if (response.ok) {
+                            const text = await response.text();
+                            if (text && text.trim().length > 50 && !text.includes('Couldn\'t find the requested file')) {
+                                htmlCache[fileId] = text;
+                                return text;
+                            }
                         }
-                    }
-                } catch (err) {
-                    // Try next UGS mirror path
+                    } catch (_) {}
                 }
             }
             throw new Error('Could not retrieve single-file HTML code for ' + fileId);
         }
 
-        // Launch Game by Fetching & Injecting Single-File HTML Code
+        /**
+         * Injects single-file HTML directly into the iframe's contentDocument via document.write()
+         * (instead of `srcdoc`) so the frame has a valid same-origin context and WebGL / Unity /
+         * external CDN assets render properly instead of showing a black screen.
+         */
+        function injectIntoFrame(htmlCode) {
+            // Reset iframe cleanly to about:blank first
+            const freshFrame = document.createElement('iframe');
+            freshFrame.id = 'gameFrame';
+            freshFrame.src = 'about:blank';
+            freshFrame.className = 'relative z-10 w-full h-full border-0 bg-black';
+            freshFrame.setAttribute('allow', 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen; gamepad; pointer-lock');
+            freshFrame.setAttribute('allowfullscreen', '');
+
+            const oldFrame = document.getElementById('gameFrame');
+            oldFrame.replaceWith(freshFrame);
+
+            const doc = freshFrame.contentDocument || freshFrame.contentWindow.document;
+            doc.open();
+            doc.write(htmlCode);
+            doc.close();
+
+            frameLoader.classList.add('hidden');
+            try { freshFrame.contentWindow.focus(); } catch (_) {}
+        }
+
         async function launchGame(gameId) {
             const game = UGS_GAMES.find(g => g.id === gameId);
             if (!game) return;
-
-            activeGame = game;
-            activeGameHtmlCode = '';
-            modalGameTitle.textContent = game.name;
-            updateModalFavButton();
 
             // Record in Recently Played
             recentGames = recentGames.filter(id => id !== gameId);
@@ -866,39 +1068,56 @@
             if (recentGames.length > 24) recentGames.pop();
             localStorage.setItem('bliztennis_ugs_recent', JSON.stringify(recentGames));
 
-            // Show Modal & Loader
+            // Official UGS `about:blank` mode if toggled on
+            if (directBlankToggle && directBlankToggle.checked) {
+                const newWin = window.open('about:blank', '_blank');
+                if (!newWin) {
+                    showToast('Pop-up blocked! Allow pop-ups or uncheck Direct about:blank.');
+                    return;
+                }
+                newWin.document.write('<body style="background:#0b0d10;color:#fff;font-family:sans-serif;display:flex;align-items:center;justify-content:center;height:100vh;margin:0;">Loading ' + game.name + ' from Ultimate Game Stash...</body>');
+                try {
+                    const htmlCode = await fetchSingleFileHtml(game.id);
+                    newWin.document.open();
+                    newWin.document.write(htmlCode);
+                    newWin.document.close();
+                } catch (_) {
+                    newWin.document.body.textContent = 'Failed to load ' + game.name + ' from Ultimate Game Stash.';
+                }
+                return;
+            }
+
+            activeGame = game;
+            activeGameHtmlCode = '';
+            modalGameTitle.textContent = game.name;
+            updateModalFavButton();
+
             frameLoader.classList.remove('hidden');
-            loaderStatusText.textContent = `Loading ${game.name}...`;
-            gameFrame.removeAttribute('src');
-            gameFrame.srcdoc = '';
+            loaderStatusText.textContent = `Fetching ${game.name} from Ultimate Game Stash...`;
             gameModal.classList.remove('hidden');
             gameModal.classList.add('flex');
             document.body.style.overflow = 'hidden';
 
             try {
                 const htmlCode = await fetchSingleFileHtml(game.id);
-                // Ensure user didn't close modal while fetching
                 if (!activeGame || activeGame.id !== game.id) return;
 
                 activeGameHtmlCode = htmlCode;
                 loaderStatusText.textContent = 'Starting game...';
-                
-                // Inject the raw single-file HTML directly into the iframe via srcdoc
-                gameFrame.srcdoc = htmlCode;
-                setTimeout(() => {
-                    frameLoader.classList.add('hidden');
-                }, 350);
-            } catch (error) {
-                loaderStatusText.textContent = 'Failed to load game.';
-                showToast('Could not load game');
+                injectIntoFrame(htmlCode);
+            } catch (_) {
+                loaderStatusText.textContent = 'Could not fetch this file from UGS.';
+                showToast('Failed to load ' + game.name);
             }
         }
 
-        // Close Theater Modal
         function closeGameModal() {
             gameModal.classList.add('hidden');
             gameModal.classList.remove('flex');
-            gameFrame.srcdoc = '';
+            const currentFrame = document.getElementById('gameFrame');
+            if (currentFrame) {
+                currentFrame.src = 'about:blank';
+            }
             activeGame = null;
             activeGameHtmlCode = '';
             document.body.style.overflow = '';
@@ -911,21 +1130,18 @@
             }
         }
 
-        // Re-inject HTML code to reload game
         function reloadGameFrame() {
             if (!activeGame) return;
             if (activeGameHtmlCode) {
-                gameFrame.srcdoc = '';
-                setTimeout(() => {
-                    gameFrame.srcdoc = activeGameHtmlCode;
-                }, 60);
+                frameLoader.classList.remove('hidden');
+                loaderStatusText.textContent = 'Reloading...';
+                injectIntoFrame(activeGameHtmlCode);
                 showToast('Reloaded');
             } else {
                 launchGame(activeGame.id);
             }
         }
 
-        // Toggle Fullscreen
         function toggleFullscreen() {
             if (!document.fullscreenElement) {
                 iframeContainer.requestFullscreen().catch(() => {
@@ -936,7 +1152,6 @@
             }
         }
 
-        // Authentic UGS `about:blank` document.write() injection (No URL used)
         function openCloakedTab() {
             if (!activeGame || !activeGameHtmlCode) {
                 showToast('Wait for the game code to finish loading first.');
@@ -944,7 +1159,7 @@
             }
             const newWin = window.open('about:blank', '_blank');
             if (!newWin) {
-                showToast('Pop-up blocked! Please allow pop-ups for about:blank injection.');
+                showToast('Pop-up blocked! Please allow pop-ups for about:blank.');
                 return;
             }
             newWin.document.open();
@@ -952,7 +1167,6 @@
             newWin.document.close();
         }
 
-        // Download Standalone Offline HTML File (Core Ultimate Game Stash feature)
         function downloadGameHtml() {
             if (!activeGame || !activeGameHtmlCode) {
                 showToast('Wait for the game code to finish loading first.');
@@ -970,7 +1184,6 @@
             showToast(`Saved ${activeGame.id}.html`);
         }
 
-        // Toggle Favorite Status
         function toggleFavorite(event, gameId) {
             if (event) event.stopPropagation();
             
@@ -1020,6 +1233,7 @@
         function clearSearch() {
             searchInput.value = '';
             searchQuery = '';
+            visibleLimit = PAGE_SIZE;
             clearSearchBtn.classList.add('hidden');
             renderGames();
         }
@@ -1029,6 +1243,7 @@
             clearSearch();
             currentFilter = 'all';
             selectedLetter = 'ALL';
+            visibleLimit = PAGE_SIZE;
             sortSelect.value = 'default';
             renderAlphabetBar();
             document.querySelectorAll('.filter-btn').forEach(b => {
